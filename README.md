@@ -189,3 +189,16 @@ jupyter notebook
 
 Open any notebook and run all cells with **Cell → Run All**, or read the saved outputs
 straight from GitHub.
+
+---
+
+## NLP Labs (BSAI 7th)
+
+| # | Lab | Notebook |
+|---|-----|----------|
+| 06 | Text Classification: Naive Bayes & Logistic Regression | [`NLP/NLP_Lab06_Text_Classification_NB_LR.ipynb`](NLP/NLP_Lab06_Text_Classification_NB_LR.ipynb) |
+| 09 | Vector Semantics & Word Embeddings | [`NLP/NLP_Lab09_Vector_Semantics_Word_Embeddings.ipynb`](NLP/NLP_Lab09_Vector_Semantics_Word_Embeddings.ipynb) |
+
+- **Lab 06** uses the SMS Spam Collection dataset (`NLP/spam.csv`, Kaggle format) and saves the trained pipeline to `NLP/spam_pipeline.joblib`.
+- **Lab 09** needs `nltk` (brown, stopwords), `gensim` (downloads `glove-wiki-gigaword-100`) and spaCy's `en_core_web_md`
+  (`python -m spacy download en_core_web_md`).
