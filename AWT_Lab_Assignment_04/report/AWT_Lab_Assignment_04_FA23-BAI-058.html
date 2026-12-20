@@ -1,0 +1,851 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>AWT Lab Assignment 4 — FA23-BAI-058</title><style>
+@page { size: A4; margin: 16mm 14mm 16mm 14mm; }
+body { font: 10.5pt/1.5 "DejaVu Sans", Arial, sans-serif; color: #1f2328; }
+h1 { font-size: 18pt; color: #7a0019; border-bottom: 2px solid #7a0019; padding-bottom: 4px; margin: 0 0 10px; }
+h2 { font-size: 13pt; color: #0b3d6e; margin: 18px 0 6px; page-break-after: avoid; }
+h3 { font-size: 11.5pt; margin: 14px 0 6px; page-break-after: avoid; }
+section { page-break-before: always; }
+section.cover { page-break-before: auto; text-align: center; padding-top: 50px; }
+.cover .uni { font-size: 15pt; font-weight: bold; color: #0b3d6e; } .cover .uni span { font-size: 11pt; font-weight: normal; color: #555; }
+.cover h1 { border: none; font-size: 24pt; margin-top: 50px; } .cover h2 { color: #333; font-size: 15pt; }
+.cover .sub { color: #555; } .meta { margin: 40px auto; border-collapse: collapse; text-align: left; }
+.meta th, .meta td { border: 1px solid #ccc; padding: 7px 14px; } .meta th { background: #f3f0f0; }
+.results { display: flex; gap: 10px; justify-content: center; margin-top: 30px; }
+.results div { border: 1px solid #16a34a; border-radius: 8px; padding: 10px 14px; min-width: 90px; }
+.results b { display: block; font-size: 17pt; color: #15803d; } .results span { font-size: 8.5pt; color: #444; }
+.toc li { font-size: 12pt; margin: 8px 0; }
+table.t { border-collapse: collapse; width: 100%; margin: 8px 0 12px; font-size: 9.2pt; page-break-inside: auto; }
+table.t th, table.t td { border: 1px solid #d0d7de; padding: 5px 7px; vertical-align: top; text-align: left; }
+table.t th { background: #eef3f8; } table.small { font-size: 8.4pt; }
+tr { page-break-inside: avoid; }
+code { font: 8.8pt "DejaVu Sans Mono", monospace; background: #f3f4f6; padding: 0 3px; border-radius: 3px; }
+.code { margin: 8px 0 12px; border: 1px solid #d0d7de; border-radius: 6px; overflow: hidden; page-break-inside: avoid; }
+.code .fn { background: #eef3f8; font: bold 8.5pt "DejaVu Sans Mono", monospace; padding: 4px 8px; border-bottom: 1px solid #d0d7de; }
+.code pre { margin: 0; padding: 7px 9px; font: 7.6pt/1.38 "DejaVu Sans Mono", monospace; white-space: pre-wrap; word-break: break-word; background: #fbfbfc; }
+.code pre .c { color: #888; }
+.cmdblock { background: #1e1f24; color: #e6e6e6; padding: 9px 11px; border-radius: 6px; font: 8pt/1.45 "DejaVu Sans Mono", monospace; white-space: pre-wrap; page-break-inside: avoid; }
+.arch { background: #f6f8fa; border: 1px dashed #9aa; padding: 9px; font: 8.6pt/1.5 "DejaVu Sans Mono", monospace; margin: 8px 0; }
+figure { margin: 8px auto 12px; page-break-inside: avoid; text-align: center; }
+figure img { width: 100%; border: 1px solid #d0d7de; border-radius: 4px; }
+figcaption { font-size: 8.5pt; color: #444; margin-top: 3px; font-style: italic; }
+.two { display: flex; gap: 10px; align-items: flex-start; page-break-inside: avoid; } .two > * { flex: 1; min-width: 0; }
+.note { background: #fff8e6; border-left: 4px solid #e0a100; padding: 7px 10px; font-size: 9.5pt; }
+.viva { background: #f2f7fd; border: 1px solid #c7dbf3; border-radius: 6px; padding: 4px 12px; margin-top: 14px; font-size: 9.6pt; }
+.viva h4 { margin: 6px 0; color: #0b3d6e; } .viva p { margin: 7px 0; }
+.ph { border: 2px dashed #b45309; border-radius: 8px; padding: 6px 12px; margin: 10px 0; page-break-inside: avoid; background: #fffbeb; }
+.phh { font-weight: bold; color: #92400e; } .ph ol { font-size: 9.3pt; margin: 4px 0; }
+.phbox { height: 140px; border: 1px solid #e5c07b; border-radius: 4px; display: flex; align-items: center; justify-content: center; color: #b45309; background: #fff; margin: 6px 0; }
+</style></head><body><section class="cover">
+<div class="uni">COMSATS University Islamabad<br><span>Department of Computer Science</span></div>
+<h1>CSC337 Advanced Web Technologies</h1>
+<h2>Lab Assignment 4 — Graded Lab Tasks of Labs 10 to 14</h2>
+<p class="sub">Routing &amp; Layouts · UI Shell · Data Fetching &amp; Auth · Testing &amp; Deployment · API Testing &amp; Structured Logging</p>
+<table class="meta">
+<tr><th>Student</th><td>Zain Ul Wahaj</td></tr>
+<tr><th>Registration No.</th><td>FA23-BAI-058</td></tr>
+<tr><th>Course</th><td>CSC337 Advanced Web Technologies (Lab), BSAI</td></tr>
+<tr><th>Project</th><td>CUI Course Registration Service — <code>crs-api</code> (Express 5) + <code>crs-web</code> (Next.js 15)</td></tr>
+<tr><th>Submitted</th><td>December 2026</td></tr>
+</table>
+<div class="results">
+<div><b>30/30</b><span>API Jest tests</span></div>
+<div><b>56/56</b><span>Newman assertions</span></div>
+<div><b>10/10</b><span>Web Jest tests</span></div>
+<div><b>10/10</b><span>Playwright E2E</span></div>
+<div><b>100</b><span>Lighthouse a11y</span></div>
+</div>
+</section><section><h1>Contents</h1><ol class="toc">
+<li>Overview, architecture and how to run</li>
+<li>Summary of every graded task</li>
+<li>Lab 10 — Routing, Layouts and Server/Client Components</li>
+<li>Lab 11 — UI Shell and Component Architecture</li>
+<li>Lab 12 — Data Fetching and Authentication in Next.js</li>
+<li>Lab 13 — Testing and Deployment</li>
+<li>Lab 14 — API Testing and Structured Logging</li>
+<li>Appendix — project structure, notes and limitations</li>
+</ol></section><section><h1>1. Overview, architecture and how to run</h1>
+<p>All graded tasks extend the running CRS project from the manual. The work is split into two applications that run side by side:</p>
+<table class="t"><tr><th>App</th><th>Stack</th><th>Port</th><th>Used by</th></tr>
+<tr><td><code>crs-api</code></td><td>Express 5, Mongoose 8 (MongoDB), JWT (jsonwebtoken), bcryptjs, pino 9, Jest + Supertest, Newman</td><td>3000</td><td>Labs 12, 14 (and every page of crs-web)</td></tr>
+<tr><td><code>crs-web</code></td><td>Next.js 15.5 App Router, React 19, TypeScript, Tailwind 4, shadcn/ui, TanStack Query 5, Auth.js v5 (next-auth beta), react-hook-form + zod, next-themes, Jest + RTL, Playwright</td><td>3001</td><td>Labs 10, 11, 12, 13</td></tr></table>
+<p>The browser never calls port 3000 directly: <code>next.config.ts</code> rewrites <code>/crs/*</code> to the API (no CORS), and server components, Server Actions and Auth.js call <code>API_URL</code> from the server. Secrets (<code>AUTH_SECRET</code>, <code>API_KEY</code>) have no <code>NEXT_PUBLIC_</code> prefix and so never reach the browser bundle.</p>
+<div class="arch">Browser ──► crs-web :3001 (Next.js: pages, layouts, Server Actions, Auth.js, middleware)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│ &nbsp;/crs/* rewrite &nbsp;+ &nbsp;server-side fetch(API_URL)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;▼<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;crs-api :3000 (Express 5: correlation-id → JWT/roles → routes → services → Mongoose) ──► MongoDB</div>
+<h3>How to run</h3>
+<pre class="cmdblock"># API (Terminal 1) — real MongoDB, or an in-memory one for demos
+cd crs-api && npm install
+cp .env.example .env            # set MONGO_URI, JWT_ACCESS_SECRET, API_KEY
+npm run seed && npm start       # or:  npm run start:memory   (in-memory MongoDB, auto-seeded)
+npm test                        # 30 Jest/Supertest tests (starts its own in-memory MongoDB)
+npm run build:collection && npm run test:api     # Postman collection through Newman
+
+# Web (Terminal 2)
+cd crs-web && npm install
+cp .env.example .env.local      # API_URL, API_KEY, AUTH_SECRET (npx auth secret)
+npm run build && npm start -- -p 3001
+npm test                        # 10 Jest + RTL tests
+npx playwright test             # 10 end-to-end tests (needs both apps running)</pre>
+<p><b>Demo accounts</b> (seed script, password <code>password123</code>): <code>zain@example.com</code> (student, FA23-BAI-058), <code>ali@example.com</code> (student, FA23-BCS-045), <code>teacher@example.com</code>, <code>admin@example.com</code>. Seeded courses include <code>CSC999</code>, which is deliberately full (20/20) to demonstrate <code>COURSE_FULL</code>.</p>
+<p class="note">Note: the manual assumes the crs-api built in Labs 1–8. That code was not available, so a compact but complete crs-api was written with the same conventions the manual uses (<code>createApp()</code> factory, the <code>{ error: { status, code, message, details } }</code> error format, JWT roles student/teacher/admin, <code>VALIDATION_FAILED</code>, <code>COURSE_FULL</code>, <code>ALREADY_REGISTERED</code>, etc.), so that every Lab 12 and Lab 14 task runs against real code.</p>
+</section><section><h1>2. Summary of every graded task</h1><table class="t"><tr><th>Lab</th><th>Task</th><th>Requirement</th><th>Status</th><th>Where</th></tr><tr><td>10</td><td>1</td><td>/courses/[code] with generateStaticParams, notFound(), loading.tsx, error.tsx</td><td>Done</td><td>§3.1, figs 3.1–3.5</td></tr><tr><td>10</td><td>2</td><td>/admin layout with sidebar + /admin/reports nested layout; sidebar never remounts</td><td>Done (proved by E2E test)</td><td>§3.2</td></tr><tr><td>10</td><td>3</td><td>registerCourse Server Action: validates, calls API, useActionState, revalidateTag</td><td>Done</td><td>§3.3</td></tr><tr><td>11</td><td>1</td><td>Catalogue in the shell: Table, department filter in URL, loading/empty/error, seats Badge</td><td>Done</td><td>§4.1</td></tr><tr><td>11</td><td>2</td><td>Profile form (name, email, semester), zod, field errors, server-error mapping, Lighthouse ≥ 90</td><td>Done — Lighthouse a11y 100</td><td>§4.2</td></tr><tr><td>11</td><td>3</td><td>Dark mode passing contrast in both themes; state table</td><td>Done — axe 0 violations, 16 page×theme checks</td><td>§4.3</td></tr><tr><td>12</td><td>1</td><td>Protected /dashboard: registrations (useQuery ['registrations', regNo]), credit total, states</td><td>Done</td><td>§5.1</td></tr><tr><td>12</td><td>2</td><td>Optimistic register and drop, rollback proven with a full course and a duplicate</td><td>Done (3 E2E tests)</td><td>§5.2</td></tr><tr><td>12</td><td>3</td><td>Admin-only /admin/roles, role mutation, enforced 3× (middleware, server, API)</td><td>Done (bonus silent refresh not attempted)</td><td>§5.3</td></tr><tr><td>13</td><td>1</td><td>Six tests: 2 component, 2 form-validation, 1 hook success, 1 hook failure — green in CI</td><td>Done — 10 tests, CI workflow included</td><td>§6.1</td></tr><tr><td>13</td><td>2</td><td>Playwright journey + wrong-password test</td><td>Done — plus 8 further E2E tests</td><td>§6.2</td></tr><tr><td>13</td><td>3</td><td>Vercel deploy: preview + production URL, env table, rollback screenshot</td><td>Ready; deploy needs the student's own Vercel account</td><td>§6.3</td></tr><tr><td>14</td><td>1</td><td>404 contract tests + Postman requests in 01_Success and 02_Validation</td><td>Done</td><td>§7.1</td></tr><tr><td>14</td><td>2</td><td>PATCH matrix (200, 422 READ_ONLY_FIELD, 404, 403) + Postman requests</td><td>Done — 6 cases</td><td>§7.2</td></tr><tr><td>14</td><td>3</td><td>Log redaction and levels test; grep output of one traced request</td><td>Done</td><td>§7.3</td></tr><tr><td>14</td><td>4</td><td>CI gate: npm test + npm run test:api on every push; red and green runs</td><td>Workflow done, local red/green shown; GitHub screenshots to add</td><td>§7.4</td></tr></table><h3>Automated evidence</h3><figure style="width:88%"><img src="screenshots/term-api-jest.png"><figcaption>Figure 2.1 — crs-api: 30 Jest + Supertest tests passing (includes all Lab 14 task tests).</figcaption></figure></section><section><h1>3. Lab 10 — Routing, Layouts and Server/Client Components</h1><h2>3.1 Task 1 — <code>/courses/[code]</code> with generateStaticParams, notFound(), loading.tsx and error.tsx</h2>
+<p><b>What was built.</b> A dynamic segment <code>src/app/(app)/courses/[code]/</code> with four files. <code>generateStaticParams()</code> fetches every course code at build time, so all 9 seeded courses are pre-rendered (● SSG in the build output). Codes created later are still served because <code>dynamicParams = true</code>. <code>params</code> is a Promise in Next.js 15 and is awaited. An unknown or malformed code calls <code>notFound()</code>, which renders the segment's <code>not-found.tsx</code>. The live occupancy bar is wrapped in <code>&lt;Suspense&gt;</code>, so it streams after the static header. All course fetches carry the <code>courses</code> tag used by Task 3.</p><div class="code"><div class="fn">src/app/(app)/courses/[code]/page.tsx (excerpt)</div><pre>// Lab 10 Task 1: /courses/[code] with generateStaticParams, notFound(), loading.tsx and error.tsx
+import type { Metadata } from &#x27;next&#x27;;
+import Link from &#x27;next/link&#x27;;
+import { notFound } from &#x27;next/navigation&#x27;;
+import { Suspense } from &#x27;react&#x27;;
+import { getCourse, getCourses, seatsLeft } from &#x27;@/lib/api&#x27;;
+import SeatsBadge from &#x27;@/features/courses/SeatsBadge&#x27;;
+
+export const revalidate = 60;
+export const dynamicParams = true; // codes added after the build are rendered on first request
+
+export async function generateStaticParams() {
+  try {
+    return (await getCourses({ next: { tags: [&#x27;courses&#x27;], revalidate: 3600 } })).map(c =&gt; ({ code: c.code }));
+  } catch {
+    return []; // build without an API: pages are generated on demand instead
+  }
+}
+
+export async function generateMetadata({ params }: { params: Promise&lt;{ code: string }&gt; }): Promise&lt;Metadata&gt; {
+  const { code } = await params;
+  return { title: code.toUpperCase() };
+}
+
+async function Occupancy({ code }: { code: string }) {
+  // streamed: fresh numbers, never cached, rendered after the static header (Activity 10.3)
+  const c = await getCourse(code, { cache: &#x27;no-store&#x27; });
+  if (!c) return null;
+  const pct = Math.round((c.enrolled / c.capacity) * 100);
+  return (
+    &lt;div className=&quot;space-y-2&quot;&gt;
+      &lt;p&gt;Occupancy: &lt;strong&gt;{pct}%&lt;/strong&gt; ({c.enrolled}/{c.capacity}) &lt;SeatsBadge left={seatsLeft(c)} /&gt;&lt;/p&gt;
+      &lt;div className=&quot;h-3 w-full max-w-md overflow-hidden rounded bg-muted&quot; role=&quot;progressbar&quot; aria-label=&quot;Seats taken&quot;
+        aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}&gt;
+        &lt;div className={`h-full ${pct &gt;= 100 ? &#x27;bg-red-600&#x27; : pct &gt;= 85 ? &#x27;bg-amber-500&#x27; : &#x27;bg-green-600&#x27;}`} style={{ width: `${Math.min(100, pct)}%` }} /&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+}
+
+export default async function CoursePage({ params }: { params: Promise&lt;{ code: string }&gt; }) {</pre></div><div class="code"><div class="fn">… page component</div><pre>export default async function CoursePage({ params }: { params: Promise&lt;{ code: string }&gt; }) {
+  const { code } = await params;
+  if (!/^[A-Za-z]{3}\d{3}$/.test(code)) notFound();
+  const course = await getCourse(code.toUpperCase(), { next: { tags: [&#x27;courses&#x27;], revalidate: 60 } });
+  if (!course) notFound();
+  return (
+    &lt;article className=&quot;space-y-4&quot;&gt;
+      &lt;Link href=&quot;/courses&quot; className=&quot;text-sm underline&quot;&gt;← All courses&lt;/Link&gt;
+      &lt;h1 className=&quot;text-2xl font-semibold&quot;&gt;{course.code}: {course.title}&lt;/h1&gt;
+      &lt;dl className=&quot;grid max-w-md grid-cols-2 gap-y-1 text-sm&quot;&gt;
+        &lt;dt className=&quot;text-muted-foreground&quot;&gt;Department&lt;/dt&gt;&lt;dd&gt;{course.department}&lt;/dd&gt;
+        &lt;dt className=&quot;text-muted-foreground&quot;&gt;Credit hours&lt;/dt&gt;&lt;dd&gt;{course.creditHours}&lt;/dd&gt;
+        &lt;dt className=&quot;text-muted-foreground&quot;&gt;Instructor&lt;/dt&gt;&lt;dd&gt;{course.instructor ?? &#x27;TBA&#x27;}&lt;/dd&gt;
+      &lt;/dl&gt;
+      &lt;Suspense fallback={&lt;p className=&quot;animate-pulse&quot;&gt;Loading occupancy…&lt;/p&gt;}&gt;
+        &lt;Occupancy code={course.code} /&gt;
+      &lt;/Suspense&gt;
+      &lt;Link href={`/register?course=${course.code}`} className=&quot;inline-block rounded-md bg-primary px-4 py-2 text-sm text-primary-foreground&quot;&gt;Register for {course.code}&lt;/Link&gt;
+    &lt;/article&gt;
+  );
+}</pre></div><div class="two"><div class="code"><div class="fn">loading.tsx</div><pre>export default function Loading() { return &lt;p className=&quot;animate-pulse&quot; role=&quot;status&quot;&gt;Loading course…&lt;/p&gt;; }</pre></div><div class="code"><div class="fn">error.tsx — must be &#x27;use client&#x27;</div><pre>&#x27;use client&#x27;; // error boundaries must be client components: they use state (reset) and catch on the client
+import { useEffect } from &#x27;react&#x27;;
+import { Button } from &#x27;@/components/ui/button&#x27;;
+
+export default function CourseError({ error, reset }: { error: Error &amp; { digest?: string }; reset: () =&gt; void }) {
+  useEffect(() =&gt; { console.error(error); }, [error]);
+  return (
+    &lt;div role=&quot;alert&quot; className=&quot;space-y-3 rounded-md border border-red-300 p-4 dark:border-red-800&quot;&gt;
+      &lt;p className=&quot;font-medium&quot;&gt;Could not load the course.&lt;/p&gt;
+      &lt;p className=&quot;text-sm text-muted-foreground&quot;&gt;The CRS API did not answer. {error.digest &amp;&amp; &lt;&gt;Reference: &lt;code&gt;{error.digest}&lt;/code&gt;&lt;/&gt;}&lt;/p&gt;
+      &lt;Button variant=&quot;outline&quot; onClick={reset}&gt;Try again&lt;/Button&gt;
+    &lt;/div&gt;
+  );
+}</pre></div></div><figure style="width:85%"><img src="screenshots/term-build.png"><figcaption>Figure 3.0 — Production build: /courses/[code] is ● SSG with the course codes from generateStaticParams; protected pages are ƒ dynamic; middleware 85.8 kB.</figcaption></figure><div class="two"><figure style="width:100%"><img src="screenshots/10-course-detail.png"><figcaption>Figure 3.1 — /courses/CSC337 rendered with the streamed occupancy bar and seats badge.</figcaption></figure><figure style="width:100%"><img src="screenshots/10-course-not-found.png"><figcaption>Figure 3.2 — /courses/ZZZ999: notFound() renders the segment 404 inside the intact layout.</figcaption></figure></div><div class="two"><figure style="width:100%"><img src="screenshots/10-course-error-boundary.png"><figcaption>Figure 3.3 — API stopped: error.tsx catches the failure, the shell/sidebar stays intact, "Try again" calls reset().</figcaption></figure><figure style="width:100%"><img src="screenshots/term-stream.png"><figcaption>Figure 3.4 — curl -N proves streaming: the Suspense fallback arrives before the occupancy value.</figcaption></figure></div><p class="note"><b>Observation.</b> When a segment has <code>loading.tsx</code>, Next.js starts streaming the 200 response before the page decides to call <code>notFound()</code>; the browser shows the 404 UI (and a <code>noindex</code> meta tag) but the HTTP status line stays 200. The API itself returns a true 404 (Lab 14 Task 1). Removing <code>loading.tsx</code> from the segment would restore a real 404 status at the cost of the instant loading state.</p><figure style="width:80%"><img src="screenshots/term-routes.png"><figcaption>Figure 3.5 — Smoke test of the routes from the production server (protected routes redirect with 307 to /login).</figcaption></figure><h2>3.2 Task 2 — <code>/admin</code> layout with a sidebar and a nested <code>/admin/reports</code> layout</h2>
+<p><b>What was built.</b> <code>(app)/admin/layout.tsx</code> renders a dark sidebar (<code>AdminNav</code>) and re-checks the admin role on the server. <code>(app)/admin/reports/layout.tsx</code> adds a second sub-navigation (Occupancy | By department) inside it. Only the two nav components are client components (they read <code>usePathname()</code>); the pages and layouts are server components. Navigation uses <code>next/link</code>, never <code>&lt;a&gt;</code>.</p>
+<p><b>Proof that the sidebar never remounts.</b> The sidebar contains (1) an uncontrolled text input, (2) a timestamp captured once with <code>useState(() =&gt; …)</code>, and (3) a mount counter incremented in a mount-only <code>useEffect</code>. If the layout remounted, the input would be emptied, the timestamp would change and the counter would reach 2. The Playwright test types into the box, navigates Overview → Reports → By department → Users → Roles → Overview and asserts all three are unchanged (Figure 6.4, test 3).</p><div class="code"><div class="fn">src/features/admin/AdminNav.tsx</div><pre>&#x27;use client&#x27;;
+// Lab 10 Task 2: sidebar of the /admin layout. Client only because it reads the URL.
+// The notes box and the mount stamp prove the layout is NOT remounted on navigation.
+import { useEffect, useState } from &#x27;react&#x27;;
+import Link from &#x27;next/link&#x27;;
+import { usePathname } from &#x27;next/navigation&#x27;;
+
+const links = [[&#x27;/admin&#x27;, &#x27;Overview&#x27;], [&#x27;/admin/reports&#x27;, &#x27;Reports&#x27;], [&#x27;/admin/users&#x27;, &#x27;Users&#x27;], [&#x27;/admin/roles&#x27;, &#x27;Roles&#x27;]] as const;
+
+declare global { interface Window { __adminNavMounts?: number } }
+
+export default function AdminNav() {
+  const path = usePathname();
+  const [mountedAt] = useState(() =&gt; new Date().toLocaleTimeString(&#x27;en-GB&#x27;, { hour12: false }) + &#x27;.&#x27; + String(Date.now() % 1000).padStart(3, &#x27;0&#x27;));
+  const [mounts, setMounts] = useState(0);
+  useEffect(() =&gt; {
+    window.__adminNavMounts = (window.__adminNavMounts ?? 0) + 1;
+    setMounts(window.__adminNavMounts);
+    console.log(&#x27;[AdminNav] mounted&#x27;, window.__adminNavMounts);
+  }, []);
+  return (
+    &lt;div className=&quot;space-y-4&quot;&gt;
+      &lt;p className=&quot;text-xs uppercase tracking-wide text-slate-300&quot;&gt;Admin&lt;/p&gt;
+      &lt;nav aria-label=&quot;Admin&quot; className=&quot;flex flex-col gap-1&quot;&gt;
+        {links.map(([href, label]) =&gt; {
+          const active = href === &#x27;/admin&#x27; ? path === href : path.startsWith(href);
+          return &lt;Link key={href} href={href} aria-current={active ? &#x27;page&#x27; : undefined}
+            className={`rounded px-2 py-1 ${active ? &#x27;bg-slate-700 font-bold underline&#x27; : &#x27;hover:bg-slate-700&#x27;}`}&gt;{label}&lt;/Link&gt;;
+        })}
+      &lt;/nav&gt;
+      &lt;div className=&quot;space-y-1&quot;&gt;
+        &lt;label htmlFor=&quot;admin-notes&quot; className=&quot;text-xs text-slate-300&quot;&gt;Scratch notes (survive navigation)&lt;/label&gt;
+        &lt;input id=&quot;admin-notes&quot; className=&quot;w-full rounded bg-slate-900 px-2 py-1 text-sm text-white&quot; placeholder=&quot;type here…&quot; /&gt;
+      &lt;/div&gt;
+      &lt;p className=&quot;text-xs text-slate-300&quot; data-testid=&quot;sidebar-mounted&quot;&gt;Sidebar mounted at {mountedAt} · mounts: &lt;span data-testid=&quot;mount-count&quot;&gt;{mounts}&lt;/span&gt;&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}</pre></div><div class="two"><div class="code"><div class="fn">src/app/(app)/admin/layout.tsx</div><pre>import AdminNav from &#x27;@/features/admin/AdminNav&#x27;;
+import { requireAdmin } from &#x27;@/lib/admin&#x27;;
+
+export default async function AdminLayout({ children }: { children: React.ReactNode }) {
+  await requireAdmin();
+  return (
+    &lt;div className=&quot;flex min-h-[70vh] overflow-hidden rounded-lg border&quot;&gt;
+      &lt;aside className=&quot;w-56 shrink-0 bg-slate-800 p-4 text-white&quot;&gt;&lt;AdminNav /&gt;&lt;/aside&gt;
+      &lt;section className=&quot;min-w-0 flex-1 p-6&quot;&gt;{children}&lt;/section&gt;
+    &lt;/div&gt;
+  );
+}</pre></div><div class="code"><div class="fn">src/app/(app)/admin/reports/layout.tsx</div><pre>// second, nested layout: its own sub-navigation inside the admin sidebar layout
+import ReportsNav from &#x27;@/features/admin/ReportsNav&#x27;;
+export default function ReportsLayout({ children }: { children: React.ReactNode }) {
+  return &lt;div className=&quot;space-y-4&quot;&gt;&lt;h1 className=&quot;text-2xl font-semibold&quot;&gt;Reports&lt;/h1&gt;&lt;ReportsNav /&gt;{children}&lt;/div&gt;;
+}</pre></div></div><div class="two"><figure style="width:100%"><img src="screenshots/10-admin-overview.png"><figcaption>Figure 3.6 — /admin: text typed into the sidebar; "mounts: 1".</figcaption></figure><figure style="width:100%"><img src="screenshots/10-admin-reports.png"><figcaption>Figure 3.7 — /admin/reports: the nested Reports layout with its own tabs; the sidebar text is still there.</figcaption></figure></div><div class="two"><figure style="width:100%"><img src="screenshots/10-admin-reports-departments.png"><figcaption>Figure 3.8 — /admin/reports/departments: same mount timestamp, still "mounts: 1".</figcaption></figure><figure style="width:100%"><img src="screenshots/10-admin-users.png"><figcaption>Figure 3.9 — /admin/users: the sidebar has kept its state across four navigations.</figcaption></figure></div><div class="code"><div class="fn">e2e/admin.spec.ts — automated proof</div><pre>// Lab 10 Task 2 (sidebar never remounts) and Lab 12 Task 3 (admin-only roles, three gates)
+import { test, expect } from &#x27;@playwright/test&#x27;;
+import { API, login } from &#x27;./helpers&#x27;;
+
+test(&#x27;the admin sidebar keeps its state across nested navigation (no remount)&#x27;, async ({ page }) =&gt; {
+  await login(page, &#x27;admin@example.com&#x27;);
+  await page.goto(&#x27;/admin&#x27;);
+  await page.getByLabel(/scratch notes/i).fill(&#x27;do not lose me&#x27;);
+  await expect(page.getByTestId(&#x27;mount-count&#x27;)).toHaveText(&#x27;1&#x27;);
+  const stamp = await page.getByTestId(&#x27;sidebar-mounted&#x27;).textContent();
+  const admin = page.getByRole(&#x27;navigation&#x27;, { name: &#x27;Admin&#x27; });
+  for (const link of [&#x27;Reports&#x27;, &#x27;Users&#x27;, &#x27;Roles&#x27;, &#x27;Overview&#x27;]) {
+    await admin.getByRole(&#x27;link&#x27;, { name: link }).click();
+    if (link === &#x27;Reports&#x27;) {
+      await page.getByRole(&#x27;navigation&#x27;, { name: &#x27;Reports&#x27; }).getByRole(&#x27;link&#x27;, { name: &#x27;By department&#x27; }).click();
+      await expect(page).toHaveURL(/\/admin\/reports\/departments$/);
+    }
+  }
+  await expect(page.getByLabel(/scratch notes/i)).toHaveValue(&#x27;do not lose me&#x27;);
+  await expect(page.getByTestId(&#x27;mount-count&#x27;)).toHaveText(&#x27;1&#x27;);
+  await expect(page.getByTestId(&#x27;sidebar-mounted&#x27;)).toHaveText(stamp!);
+});</pre></div><h2>3.3 Task 3 — <code>registerCourse</code> Server Action with useActionState and tag revalidation</h2>
+<p><b>What was built.</b> <code>features/registration/actions.ts</code> (<code>'use server'</code>) treats its input as untrusted: it re-reads the session with <code>auth()</code>, validates with the same zod schema as the client, stops a student registering someone else, calls <code>POST /api/v1/students/:regNo/registrations</code> with the user's bearer token, maps API error codes (<code>COURSE_FULL</code>, <code>ALREADY_REGISTERED</code>, <code>NOT_FOUND</code>, <code>FORBIDDEN</code>, <code>TOKEN_EXPIRED</code>) to messages and field errors, and finally calls <code>revalidateTag('courses')</code>. That tag is on every course fetch (catalogue, /courses/[code], admin reports), so one call refreshes them all. The form is a react-hook-form + zod component that, once valid, submits through <code>useActionState(registerCourse)</code>; <code>isPending</code> drives the button, and the returned state is rendered with <code>role="status"</code> / <code>role="alert"</code>.</p><div class="code"><div class="fn">src/features/registration/actions.ts</div><pre>export async function registerCourse(_prev: ActionState, formData: FormData): Promise&lt;ActionState&gt; {
+  const session = await auth();
+  if (!session?.accessToken) return { status: &#x27;error&#x27;, message: &#x27;Please sign in first.&#x27;, at: Date.now() };
+
+  const parsed = registrationSchema.safeParse({
+    regNo: String(formData.get(&#x27;regNo&#x27;) ?? &#x27;&#x27;),
+    courseCode: String(formData.get(&#x27;courseCode&#x27;) ?? &#x27;&#x27;),
+    semester: Number(formData.get(&#x27;semester&#x27;)),
+  });
+  if (!parsed.success) {
+    const fieldErrors: ActionState[&#x27;fieldErrors&#x27;] = {};
+    for (const issue of parsed.error.issues) {
+      const k = issue.path[0] as keyof NonNullable&lt;ActionState[&#x27;fieldErrors&#x27;]&gt;;
+      fieldErrors[k] ??= issue.message;
+    }
+    return { status: &#x27;error&#x27;, message: &#x27;Please fix the highlighted fields.&#x27;, fieldErrors, at: Date.now() };
+  }
+  const { regNo, courseCode } = parsed.data;
+
+  // a student may only register themself (the API enforces this too)
+  if (session.user.role === &#x27;student&#x27; &amp;&amp; session.user.regNo !== regNo) {
+    return { status: &#x27;error&#x27;, message: &#x27;You can only register yourself.&#x27;, fieldErrors: { regNo: `Signed in as ${session.user.regNo}` }, at: Date.now() };
+  }
+
+  let res: Response;
+  try {
+    res = await fetch(`${process.env.API_URL}/api/v1/students/${regNo}/registrations`, {
+      method: &#x27;POST&#x27;,
+      headers: { &#x27;Content-Type&#x27;: &#x27;application/json&#x27;, Authorization: `Bearer ${session.accessToken}` },
+      body: JSON.stringify({ courseCode }),
+      cache: &#x27;no-store&#x27;,
+    });
+  } catch {
+    return { status: &#x27;error&#x27;, message: &#x27;The CRS API is unreachable. Try again later.&#x27;, at: Date.now() };
+  }
+  if (!res.ok) {
+    const body = await res.json().catch(() =&gt; null);
+    const code: string = body?.error?.code ?? `HTTP_${res.status}`;
+    const map: Record&lt;string, ActionState&gt; = {
+      COURSE_FULL: { status: &#x27;error&#x27;, message: `COURSE_FULL: ${courseCode} has no seats left.` },
+      ALREADY_REGISTERED: { status: &#x27;error&#x27;, message: `ALREADY_REGISTERED: you already have ${courseCode}.` },
+      NOT_FOUND: { status: &#x27;error&#x27;, message: &#x27;NOT_FOUND&#x27;, fieldErrors: { courseCode: `No course ${courseCode}` } },
+      FORBIDDEN: { status: &#x27;error&#x27;, message: &#x27;FORBIDDEN&#x27;, fieldErrors: { regNo: &#x27;Not allowed for this student&#x27; } },
+      TOKEN_EXPIRED: { status: &#x27;error&#x27;, message: &#x27;Your session expired. Sign in again.&#x27; },
+    };
+    return { ...(map[code] ?? { status: &#x27;error&#x27;, message: `Registration failed (${code}).` }), at: Date.now() };
+  }
+
+  revalidateTag(&#x27;courses&#x27;);        // every page that fetched with tags: [&#x27;courses&#x27;] (catalogue, /courses/[code])
+  revalidatePath(&#x27;/dashboard&#x27;);
+  return { status: &#x27;success&#x27;, message: `Registered ${regNo} for ${courseCode}.`, at: Date.now() };
+}</pre></div><div class="code"><div class="fn">RegistrationForm.tsx — useActionState wiring (excerpt)</div><pre>export default function RegistrationForm({ defaults }: { defaults?: Partial&lt;FormValues&gt; }) {
+  const [state, formAction, isPending] = useActionState(registerCourse, initialActionState);
+  const [, startTransition] = useTransition();
+  const { register, handleSubmit, setError, formState: { errors } } =
+    useForm&lt;FormValues, unknown, RegistrationInput&gt;({ resolver: zodResolver(registrationSchema), defaultValues: defaults });
+
+  // map server-side errors back onto the fields (Lab 11.3)
+  useEffect(() =&gt; {
+    if (state.status !== &#x27;error&#x27;) return;
+    for (const [field, message] of Object.entries(state.fieldErrors ?? {})) {
+      setError(field as keyof FormValues, { type: &#x27;server&#x27;, message });
+    }
+  }, [state, setError]);
+
+  const onSubmit = (v: RegistrationInput) =&gt; {
+    const fd = new FormData();
+    fd.set(&#x27;regNo&#x27;, v.regNo); fd.set(&#x27;courseCode&#x27;, v.courseCode); fd.set(&#x27;semester&#x27;, String(v.semester));
+    startTransition(() =&gt; formAction(fd));
+  };
+
+  const field = (name: keyof FormValues, label: string, opts = {}, extra: React.InputHTMLAttributes&lt;HTMLInputElement&gt; = {}) =&gt; (</pre></div><div class="two"><figure style="width:100%"><img src="screenshots/10-action-success.png"><figcaption>Figure 3.10 — Success state returned by the Server Action.</figcaption></figure><figure style="width:100%"><img src="screenshots/10-action-course-full.png"><figcaption>Figure 3.11 — COURSE_FULL from the API shown as a form-level alert (CSC999).</figcaption></figure></div><div class="two"><figure style="width:100%"><img src="screenshots/10-action-not-found-mapped.png"><figcaption>Figure 3.12 — API NOT_FOUND mapped onto the Course code field.</figcaption></figure><figure style="width:100%"><img src="screenshots/10-action-client-validation.png"><figcaption>Figure 3.13 — Client-side zod errors; the action is never called.</figcaption></figure></div><div class="viva"><h4>Viva answers</h4><p><b>Q. Why must error.tsx be a client component?</b><br>An error boundary is a React class-style boundary that catches errors thrown while rendering on the client and offers <code>reset()</code>, which re-renders the segment. Catching, holding the error and re-trying all need client-side state and event handlers, so the file must start with <code>'use client'</code>.</p><p><b>Q. Why pass children instead of importing a server component into a client one?</b><br>Everything a client component imports becomes part of the client bundle and runs in the browser, so an imported server component would lose its server-only abilities (database/secret access, zero JS). Passing it as <code>children</code> lets the server render it first and hand the client component a ready-made React tree to place; the client boundary stays small.</p><p><b>Q. Why is a Server Action still an attack surface?</b><br>Every action is exposed as a public POST endpoint with an id anyone can call with any payload, bypassing the form. So the action validates input again with zod, re-checks the session and the user's regNo, and the API enforces roles a third time. Never trust hidden fields or client validation.</p><p><b>Q. When does a tag beat revalidatePath?</b><br>When many routes share one dataset: <code>revalidateTag('courses')</code> refreshes the catalogue, every /courses/[code] page and the admin reports in one call, without listing paths.</p></div></section><section><h1>4. Lab 11 — UI Shell and Component Architecture</h1><h2>4.1 Task 1 — Course catalogue in the shell</h2>
+<p><b>What was built.</b> The <code>(app)</code> route group renders <code>AppShell</code> (top bar, collapsible sidebar on desktop, shadcn Sheet on mobile, skip link, theme toggle). It is the only client boundary of that layout. <code>/courses</code> is a <b>server</b> component that reads <code>searchParams</code> (a Promise in Next.js 15) and passes <code>department</code> and <code>page</code> down. <code>DepartmentFilter</code> is a tiny client component that calls <code>router.replace('?department=AI')</code>, so the filter is <b>URL state</b>: it is shareable and survives reload and Back. <code>CourseCatalogue</code> renders a shadcn <code>Table</code> with explicit <b>loading</b> (skeleton rows, <code>aria-busy</code>), <b>error</b> (message + Retry calling <code>refetch</code>), <b>empty</b> ("No courses match …") and success states, and a <code>Badge</code> showing the seats left (colour changes when ≤ 5 and when 0).</p><div class="two"><div class="code"><div class="fn">src/app/(app)/courses/page.tsx</div><pre>// Lab 11 Task 1: catalogue in the shell. Server component; reads URL state from searchParams.
+import type { Metadata } from &#x27;next&#x27;;
+import { Suspense } from &#x27;react&#x27;;
+import CourseCatalogue from &#x27;@/features/courses/CourseCatalogue&#x27;;
+import DepartmentFilter from &#x27;@/features/courses/DepartmentFilter&#x27;;
+
+export const metadata: Metadata = { title: &#x27;Courses&#x27; };
+
+export default async function CoursesPage({ searchParams }: { searchParams: Promise&lt;{ department?: string; page?: string }&gt; }) {
+  const sp = await searchParams;
+  const department = sp.department || null;
+  const page = Math.max(1, Number(sp.page) || 1);
+  return (
+    &lt;div className=&quot;space-y-4&quot;&gt;
+      &lt;div className=&quot;flex flex-wrap items-end justify-between gap-3&quot;&gt;
+        &lt;div&gt;
+          &lt;h1 className=&quot;text-2xl font-semibold&quot;&gt;Course catalogue&lt;/h1&gt;
+          &lt;p className=&quot;text-sm text-muted-foreground&quot;&gt;Fall 2026 · live seat availability&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;Suspense&gt;&lt;DepartmentFilter value={department} /&gt;&lt;/Suspense&gt;
+      &lt;/div&gt;
+      &lt;Suspense&gt;&lt;CourseCatalogue department={department} page={page} /&gt;&lt;/Suspense&gt;
+    &lt;/div&gt;
+  );
+}</pre></div><div class="code"><div class="fn">src/features/courses/DepartmentFilter.tsx</div><pre>&#x27;use client&#x27;;
+// Lab 11.4: the filter is URL state (shareable, survives reload and Back)
+import { usePathname, useRouter, useSearchParams } from &#x27;next/navigation&#x27;;
+
+const DEPARTMENTS = [&#x27;&#x27;, &#x27;CS&#x27;, &#x27;AI&#x27;, &#x27;SE&#x27;, &#x27;MTH&#x27;, &#x27;HUM&#x27;];
+
+export default function DepartmentFilter({ value }: { value: string | null }) {
+  const router = useRouter();
+  const pathname = usePathname();
+  const params = useSearchParams();
+  return (
+    &lt;label className=&quot;flex items-center gap-2 text-sm&quot;&gt;
+      Department
+      &lt;select className=&quot;h-9 rounded-md border bg-background px-2&quot; value={value ?? &#x27;&#x27;}
+        onChange={e =&gt; {
+          const next = new URLSearchParams(params.toString());
+          if (e.target.value) next.set(&#x27;department&#x27;, e.target.value); else next.delete(&#x27;department&#x27;);
+          next.delete(&#x27;page&#x27;); // a new filter starts at page 1
+          router.replace(`${pathname}${next.size ? `?${next}` : &#x27;&#x27;}`, { scroll: false });
+        }}&gt;
+        {DEPARTMENTS.map(d =&gt; &lt;option key={d} value={d}&gt;{d || &#x27;All departments&#x27;}&lt;/option&gt;)}
+      &lt;/select&gt;
+    &lt;/label&gt;
+  );
+}</pre></div></div><div class="code"><div class="fn">CourseCatalogue.tsx — the four states (excerpt)</div><pre>  if (isPending) {
+    return (
+      &lt;div aria-busy=&quot;true&quot; aria-label=&quot;Loading courses&quot; className=&quot;space-y-2&quot;&gt;
+        {Array.from({ length: 5 }, (_, i) =&gt; &lt;div key={i} className=&quot;h-10 animate-pulse rounded bg-muted&quot; /&gt;)}
+      &lt;/div&gt;
+    );
+  }
+  if (isError) {
+    return (
+      &lt;div role=&quot;alert&quot; className=&quot;rounded-md border border-red-300 p-4 text-red-800 dark:border-red-800 dark:text-red-300&quot;&gt;
+        &lt;p className=&quot;font-medium&quot;&gt;Could not load courses ({error.message}).&lt;/p&gt;
+        &lt;p className=&quot;text-sm&quot;&gt;The CRS API may be down.&lt;/p&gt;
+        &lt;Button className=&quot;mt-3&quot; variant=&quot;outline&quot; onClick={() =&gt; refetch()}&gt;Retry&lt;/Button&gt;
+      &lt;/div&gt;
+    );
+  }
+  if (data.data.length === 0) {
+    return &lt;p role=&quot;status&quot; className=&quot;rounded-md border p-6 text-center text-muted-foreground&quot;&gt;No courses match{department ? ` department ${department}` : &#x27;&#x27;}.&lt;/p&gt;;</pre></div><div class="two"><figure style="width:100%"><img src="screenshots/11-catalogue-all.png"><figcaption>Figure 4.1 — Catalogue in the app shell with seats badges.</figcaption></figure><figure style="width:100%"><img src="screenshots/11-catalogue-filter-ai.png"><figcaption>Figure 4.2 — Department filter: ?department=AI in the URL.</figcaption></figure></div><div class="two"><figure style="width:100%"><img src="screenshots/11-catalogue-filter-after-reload.png"><figcaption>Figure 4.3 — After a full reload the filter survives (URL state test).</figcaption></figure><figure style="width:100%"><img src="screenshots/11-catalogue-empty.png"><figcaption>Figure 4.4 — Empty state (?department=BIO).</figcaption></figure></div><div class="two"><figure style="width:100%"><img src="screenshots/11-catalogue-loading.png"><figcaption>Figure 4.5 — Loading state (skeleton rows, aria-busy).</figcaption></figure><figure style="width:100%"><img src="screenshots/11-catalogue-error-api-down.png"><figcaption>Figure 4.6 — Error state with the API stopped, with a Retry button.</figcaption></figure></div><div class="two"><figure style="width:70%"><img src="screenshots/11-mobile-catalogue.png"><figcaption>Figure 4.7 — 375 px: the sidebar collapses into a hamburger.</figcaption></figure><figure style="width:70%"><img src="screenshots/11-mobile-sheet.png"><figcaption>Figure 4.8 — The mobile Sheet (focus-trapped, Esc closes, closes on navigation).</figcaption></figure></div><div class="code"><div class="fn">src/components/shell/AppShell.tsx (excerpt)</div><pre>export default function AppShell({ children }: { children: React.ReactNode }) {
+  const [collapsed, setCollapsed] = useState(false); // UI state: stays local
+  const [mobileOpen, setMobileOpen] = useState(false);
+  return (
+    &lt;div className=&quot;min-h-screen bg-background text-foreground&quot;&gt;
+      &lt;header className=&quot;flex h-14 items-center gap-2 border-b px-4&quot;&gt;
+        &lt;Sheet open={mobileOpen} onOpenChange={setMobileOpen}&gt;
+          &lt;SheetTrigger render={&lt;Button variant=&quot;ghost&quot; size=&quot;icon&quot; className=&quot;md:hidden&quot; aria-label=&quot;Open menu&quot; /&gt;}&gt;
+            &lt;Menu aria-hidden /&gt;
+          &lt;/SheetTrigger&gt;
+          &lt;SheetContent side=&quot;left&quot; className=&quot;p-4&quot;&gt;
+            &lt;SheetTitle&gt;CRS&lt;/SheetTitle&gt;
+            &lt;NavLinks onNavigate={() =&gt; setMobileOpen(false)} /&gt;
+          &lt;/SheetContent&gt;
+        &lt;/Sheet&gt;
+        &lt;Button variant=&quot;ghost&quot; className=&quot;hidden md:inline-flex&quot; onClick={() =&gt; setCollapsed(c =&gt; !c)}
+          aria-expanded={!collapsed} aria-controls=&quot;sidebar&quot;&gt;Menu&lt;/Button&gt;
+        &lt;span className=&quot;font-semibold&quot;&gt;CUI Registration&lt;/span&gt;
+        &lt;div className=&quot;ml-auto flex items-center gap-2&quot;&gt;&lt;UserMenu /&gt;&lt;ThemeToggle /&gt;&lt;/div&gt;
+      &lt;/header&gt;
+      &lt;div className=&quot;flex&quot;&gt;
+        {!collapsed &amp;&amp; &lt;aside id=&quot;sidebar&quot; aria-label=&quot;Sidebar&quot; className=&quot;hidden w-56 shrink-0 border-r p-3 md:block&quot;&gt;&lt;NavLinks /&gt;&lt;/aside&gt;}
+        &lt;main id=&quot;main&quot; className=&quot;min-w-0 flex-1 p-6&quot;&gt;{children}&lt;/main&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+}</pre></div><h2>4.2 Task 2 — Student profile form with zod, field errors, server-error mapping and Lighthouse ≥ 90</h2>
+<p><b>What was built.</b> <code>features/profile/</code> holds the schema, the form and a Server Action. The zod schema checks name (≥ 2 chars), email and semester (integer 1–8; <code>valueAsNumber</code> turns an empty box into NaN, which zod rejects). Every input has a <code>&lt;Label&gt;</code>, <code>aria-invalid</code> and <code>aria-describedby</code> pointing at its <code>role="alert"</code> message. The action re-validates and calls <code>PATCH /api/v1/users/me</code>. The API returns <code>422 VALIDATION_FAILED</code> or <code>409 EMAIL_TAKEN</code> with a <code>details[]</code> array, and each <code>{ field, message }</code> is mapped back onto the field with <code>setError</code>; the summary goes to <code>errors.root</code>.</p><div class="two"><div class="code"><div class="fn">src/features/profile/schema.ts</div><pre>import { z } from &#x27;zod&#x27;;
+
+export const profileSchema = z.object({
+  name: z.string().trim().min(2, &#x27;Name must be at least 2 characters&#x27;).max(60, &#x27;Name is too long&#x27;),
+  email: z.string().trim().toLowerCase().email(&#x27;Enter a valid email&#x27;),
+  semester: z.number({ message: &#x27;Semester 1–8&#x27; }).int(&#x27;Semester 1–8&#x27;).min(1, &#x27;Semester 1–8&#x27;).max(8, &#x27;Semester 1–8&#x27;),
+});
+export type ProfileInput = z.infer&lt;typeof profileSchema&gt;;
+export type ProfileResult =
+  | { ok: true; message: string }
+  | { ok: false; message: string; fieldErrors?: Partial&lt;Record&lt;keyof ProfileInput, string&gt;&gt; };</pre></div><div class="code"><div class="fn">src/features/profile/actions.ts (excerpt)</div><pre>export async function updateProfile(input: ProfileInput): Promise&lt;ProfileResult&gt; {
+  const session = await auth();
+  if (!session?.accessToken) return { ok: false, message: &#x27;Please sign in again.&#x27; };
+  const parsed = profileSchema.safeParse(input);
+  if (!parsed.success) {
+    const fieldErrors: Partial&lt;Record&lt;keyof ProfileInput, string&gt;&gt; = {};
+    for (const i of parsed.error.issues) fieldErrors[i.path[0] as keyof ProfileInput] ??= i.message;
+    return { ok: false, message: &#x27;Please fix the highlighted fields.&#x27;, fieldErrors };
+  }
+  try {
+    const res = await fetch(`${process.env.API_URL}/api/v1/users/me`, {
+      method: &#x27;PATCH&#x27;, cache: &#x27;no-store&#x27;,
+      headers: { &#x27;Content-Type&#x27;: &#x27;application/json&#x27;, Authorization: `Bearer ${session.accessToken}` },
+      body: JSON.stringify(parsed.data),
+    });
+    if (res.ok) { revalidatePath(&#x27;/profile&#x27;); return { ok: true, message: &#x27;Profile saved.&#x27; }; }
+    const body = await res.json().catch(() =&gt; null);
+    const details: { field: string; message: string }[] = body?.error?.details ?? [];
+    const fieldErrors: Partial&lt;Record&lt;keyof ProfileInput, string&gt;&gt; = {};
+    for (const d of details) if (d.field in parsed.data) fieldErrors[d.field as keyof ProfileInput] = d.message;
+    return { ok: false, message: `${body?.error?.code ?? &#x27;ERROR&#x27;}: ${body?.error?.message ?? &#x27;Could not save&#x27;}`, fieldErrors };
+  } catch {
+    return { ok: false, message: &#x27;The CRS API is unreachable. Your changes were not saved.&#x27; };
+  }
+}</pre></div></div><div class="code"><div class="fn">ProfileForm.tsx — mapping server errors onto fields</div><pre>  const onSubmit = async (v: ProfileInput) =&gt; {
+    clearErrors(&#x27;root&#x27;);
+    const r = await onSave(v);
+    if (r.ok) return;
+    for (const [field, message] of Object.entries(r.fieldErrors ?? {})) setError(field as keyof Values, { type: &#x27;server&#x27;, message });
+    setError(&#x27;root&#x27;, { type: &#x27;server&#x27;, message: r.message });
+    throw new Error(r.message); // keeps isSubmitSuccessful false
+  };</pre></div><div class="two"><figure style="width:100%"><img src="screenshots/11-profile-client-errors.png"><figcaption>Figure 4.9 — Field-level zod errors (client side).</figcaption></figure><figure style="width:100%"><img src="screenshots/11-profile-server-error.png"><figcaption>Figure 4.10 — Server error EMAIL_TAKEN mapped onto the Email field.</figcaption></figure></div><div class="two"><figure style="width:100%"><img src="screenshots/11-profile-saved.png"><figcaption>Figure 4.11 — Saved successfully.</figcaption></figure><figure style="width:100%"><img src="screenshots/11-lighthouse-profile.png"><figcaption>Figure 4.12 — Lighthouse on the production build of /profile: Accessibility 100.</figcaption></figure></div><figure style="width:80%"><img src="screenshots/term-lighthouse.png"><figcaption>Figure 4.13 — Lighthouse scores on the production build (signed-in session cookie for protected pages). Target ≥ 90 met everywhere.</figcaption></figure><h2>4.3 Task 3 — Dark mode that passes contrast checks in both themes, and the state table</h2>
+<p><b>What was built.</b> <code>next-themes</code> (<code>attribute="class"</code>, <code>suppressHydrationWarning</code> on <code>&lt;html&gt;</code>) with a <code>ThemeToggle</code> whose accessible name says what it will do. Contrast was verified automatically with <b>axe-core</b> (WCAG 2 A + AA rules) on 8 pages in <b>both</b> themes as a Playwright test. The first run found a real failure: the generated shadcn <i>destructive</i> badge (red text on light pink, "0 seats left") was <b>4.0 : 1</b> in light mode, below the 4.5 : 1 minimum. The badge colours were changed to <code>bg-red-100 text-red-800</code> / <code>dark:bg-red-950 dark:text-red-200</code>, and the suite now reports 0 violations in both themes.</p><figure style="width:85%"><img src="screenshots/term-a11y.png"><figcaption>Figure 4.14 — axe-core: 0 violations on 8 pages × 2 themes after the badge fix.</figcaption></figure><div class="two"><figure style="width:100%"><img src="screenshots/11-dark-catalogue.png"><figcaption>Figure 4.15 — Dark mode: catalogue (the full-course badge now passes contrast).</figcaption></figure><figure style="width:100%"><img src="screenshots/11-dark-dashboard.png"><figcaption>Figure 4.16 — Dark mode: dashboard.</figcaption></figure></div><figure style="width:60%"><img src="screenshots/11-dark-course-full.png"><figcaption>Figure 4.17 — Dark mode: full course CSC999 detail page.</figcaption></figure><h3>State table for crs-web (also in <code>crs-web/docs/STATE_TABLE.md</code>)</h3><table class="t small"><tr><th>State item</th><th>Category</th><th>Owner (file)</th><th>Why there</th></tr><tr><td>Course list, seats, page of results</td><td>Server state</td><td><code>src/features/courses/hooks.ts</code> (<code>useCourses</code>, key <code>[&#x27;courses&#x27;, { department, page }]</code>)</td><td>cached, de-duplicated, refetched; never copied into <code>useState</code></td></tr><tr><td>My registrations + credit total</td><td>Server state</td><td><code>src/features/registration/useRegistrations.ts</code> (key <code>[&#x27;registrations&#x27;, regNo]</code>)</td><td>invalidated after register/drop; optimistic updates roll back</td></tr><tr><td>Users and roles (admin)</td><td>Server state</td><td><code>src/features/admin/RolesManager.tsx</code> (key <code>[&#x27;users&#x27;]</code>)</td><td>invalidated after a role mutation</td></tr><tr><td>Department filter</td><td>URL state</td><td><code>?department=</code> read in <code>src/app/(app)/courses/page.tsx</code>, set by <code>DepartmentFilter.tsx</code></td><td>shareable, survives reload and Back</td></tr><tr><td>Current page</td><td>URL state</td><td><code>?page=</code> read in <code>courses/page.tsx</code>, set by <code>CourseCatalogue.tsx</code></td><td>same</td></tr><tr><td>Course code of the detail page</td><td>URL state (route param)</td><td><code>src/app/(app)/courses/[code]/page.tsx</code></td><td>part of the address</td></tr><tr><td>Registration form fields + errors</td><td>Form state</td><td><code>react-hook-form</code> in <code>features/registration/RegistrationForm.tsx</code></td><td>validation with zod, server errors mapped with <code>setError</code></td></tr><tr><td>Profile form fields + errors</td><td>Form state</td><td><code>react-hook-form</code> in <code>features/profile/ProfileForm.tsx</code></td><td>same</td></tr><tr><td>Server Action result (success / error message)</td><td>Form state (server round-trip)</td><td><code>useActionState(registerCourse)</code> in <code>RegistrationForm.tsx</code></td><td>returned by the action, not stored elsewhere</td></tr><tr><td>Sidebar collapsed, mobile sheet open</td><td>UI state</td><td><code>useState</code> in <code>src/components/shell/AppShell.tsx</code></td><td>purely visual, local</td></tr><tr><td>Admin scratch notes, sidebar mount stamp</td><td>UI state</td><td><code>src/features/admin/AdminNav.tsx</code></td><td>proves the layout is not remounted</td></tr><tr><td>Theme (light / dark / system)</td><td>UI state (persisted)</td><td><code>next-themes</code> (<code>ThemeProvider</code> in <code>src/app/layout.tsx</code>, <code>ThemeToggle.tsx</code>)</td><td>stored in localStorage, class set before hydration</td></tr><tr><td>Signed-in user, role, regNo, access token</td><td>Auth state</td><td>Auth.js session (<code>src/auth.ts</code>, <code>useSession</code> / <code>auth()</code>)</td><td>encrypted httpOnly JWT cookie</td></tr></table><div class="viva"><h4>Viva answers</h4><p><b>Q. Why is the filter in the URL and not in useState?</b><br>It is state the user expects to keep: a link to <code>/courses?department=AI</code> can be shared or bookmarked, survives a reload (Figure 4.3) and works with the Back button. It also lets the server component read it from <code>searchParams</code>. <code>useState</code> would reset on every reload.</p><p><b>Q. Why is client validation not enough?</b><br>It is only a courtesy for fast feedback. Anyone can bypass the browser (curl, Postman, or calling the Server Action directly), so the Server Action validates again and the API validates a third time (Figure 4.10 shows an error that only the server can detect: the email belongs to another account).</p><p><b>Q. Which component is the client boundary and why is it small?</b><br>In the <code>(app)</code> layout it is <code>AppShell</code>, because it owns UI state (collapsed sidebar, open sheet) and reads the path. Pages stay server components that ship no JavaScript; interactivity is pushed into leaves such as <code>DepartmentFilter</code> and <code>CourseRow</code>. Less client code means a smaller bundle (≈103 kB shared first load) and secrets stay on the server.</p></div></section><section><h1>5. Lab 12 — Data Fetching and Authentication in Next.js</h1><p><b>Foundation.</b> <code>providers.tsx</code> wraps the app in <code>SessionProvider</code> and a <code>QueryClientProvider</code> (staleTime 30 s, retry 1). <code>src/auth.ts</code> configures Auth.js v5 with the Credentials provider: <code>authorize()</code> calls <code>POST /api/auth/login</code> on the CRS API, and the <code>jwt</code>/<code>session</code> callbacks copy <code>role</code>, <code>regNo</code> and the API <code>accessToken</code> into the encrypted, httpOnly session cookie (15-minute lifetime, matching the access token).</p><div class="code"><div class="fn">src/auth.ts (excerpt)</div><pre>export const { handlers, auth, signIn, signOut } = NextAuth({
+  session: { strategy: &#x27;jwt&#x27;, maxAge: 15 * 60 }, // matches the 15-minute access token
+  pages: { signIn: &#x27;/login&#x27; },
+  trustHost: true,
+  providers: [Credentials({
+    credentials: { email: {}, password: {} },
+    async authorize(c) {
+      const res = await fetch(`${process.env.API_URL}/api/auth/login`, {
+        method: &#x27;POST&#x27;, headers: { &#x27;Content-Type&#x27;: &#x27;application/json&#x27; },
+        body: JSON.stringify({ email: c.email, password: c.password }),
+      });
+      if (!res.ok) return null; // null = invalid credentials
+      const { accessToken, user } = await res.json();
+      return { id: user.id, name: user.name, email: user.email, role: user.role, regNo: user.regNo, accessToken };
+    },
+  })],
+  callbacks: {
+    jwt({ token, user }) {
+      if (user) { token.role = user.role; token.accessToken = user.accessToken; token.regNo = user.regNo; }
+      return token;
+    },
+    session({ session, token }) {
+      session.user.role = token.role as string | undefined;
+      session.user.regNo = token.regNo as string | undefined;
+      session.accessToken = token.accessToken as string | undefined;
+      return session;
+    },
+    // gate 1 of 3 (middleware). Pages re-check on the server and the API enforces roles itself.
+    authorized({ auth, request: { nextUrl } }) {
+      const p = nextUrl.pathname;
+      if (p.startsWith(&#x27;/admin&#x27;)) return auth?.user?.role === &#x27;admin&#x27;;
+      if (p.startsWith(&#x27;/dashboard&#x27;) || p.startsWith(&#x27;/register&#x27;) || p.startsWith(&#x27;/profile&#x27;)) return !!auth;
+      return true;
+    },
+  },
+});</pre></div><h2>5.1 Task 1 — Protected <code>/dashboard</code> with the student's registrations</h2>
+<p><b>What was built.</b> The page is a server component that calls <code>auth()</code> and redirects when there is no session (the middleware already did, this is the re-check). <code>MyRegistrations</code> uses <code>useQuery</code> with the key <code>['registrations', regNo]</code> to call <code>GET /api/v1/students/:regNo/registrations</code> with the bearer token. The API also returns <code>meta.totalCredits</code>. The component renders loading skeletons, an error with Retry, an empty state with a link to the catalogue, and the table with a Drop button per row. The API refuses to let one student read another's registrations (403).</p><div class="code"><div class="fn">useMyRegistrations — typed hook and key</div><pre>export function useMyRegistrations() {
+  const { data: session, status } = useSession();
+  const regNo = session?.user.regNo;
+  return useQuery({
+    queryKey: registrationsKey(regNo),
+    enabled: status === &#x27;authenticated&#x27; &amp;&amp; !!regNo,
+    queryFn: async (): Promise&lt;RegistrationList&gt; =&gt; {
+      const res = await fetch(`/crs/api/v1/students/${regNo}/registrations`, {
+        headers: { Authorization: `Bearer ${session?.accessToken}` },
+      });
+      if (!res.ok) throw await apiError(res);
+      return res.json();
+    },
+  });
+}</pre></div><div class="two"><figure style="width:100%"><img src="screenshots/12-dashboard.png"><figcaption>Figure 5.1 — /dashboard for FA23-BAI-058: 2 courses, 6 credit hours.</figcaption></figure><figure style="width:100%"><img src="screenshots/12-dashboard-after-register.png"><figcaption>Figure 5.2 — After registering CSC336: 3 courses, 9 credit hours.</figcaption></figure></div><div class="two"><figure style="width:100%"><img src="screenshots/12-dashboard-empty.png"><figcaption>Figure 5.3 — Empty state after dropping every course.</figcaption></figure><figure style="width:100%"><img src="screenshots/12-logged-out-redirect.png"><figcaption>Figure 5.4 — Logged out: protected routes redirect to /login?callbackUrl=….</figcaption></figure></div><h2>5.2 Task 2 — Optimistic register and drop, with rollback</h2>
+<p><b>What was built.</b> <code>useRegister()</code> and <code>useDrop()</code> follow the recipe exactly: in <code>onMutate</code> they <i>cancel</i> in-flight course/registration queries (so a slow refetch cannot overwrite the optimistic value), <i>snapshot</i> every matching cache entry, and <i>write</i> the expected result (enrolled +1 on register; row removed, credit total recomputed and enrolled −1 on drop). <code>onError</code> restores the snapshot (rollback). <code>onSettled</code> always invalidates <code>['courses']</code> and <code>['registrations', regNo]</code>, because the server is the source of truth.</p><div class="code"><div class="fn">useRegister — optimistic update with rollback</div><pre>export function useRegister() {
+  const qc = useQueryClient();
+  const { data: session } = useSession();
+  return useMutation({
+    mutationFn: async ({ regNo, courseCode }: Vars): Promise&lt;Vars&gt; =&gt; {
+      const res = await fetch(`/crs/api/v1/students/${regNo}/registrations`, {
+        method: &#x27;POST&#x27;,
+        headers: { &#x27;Content-Type&#x27;: &#x27;application/json&#x27;, Authorization: `Bearer ${session?.accessToken}` },
+        body: JSON.stringify({ courseCode }),
+      });
+      if (!res.ok) throw await apiError(res);
+      return { regNo, courseCode };
+    },
+    onMutate: async ({ regNo, courseCode }) =&gt; {
+      await qc.cancelQueries({ queryKey: [&#x27;courses&#x27;] });           // stop a refetch overwriting the optimistic value
+      await qc.cancelQueries({ queryKey: registrationsKey(regNo) });
+      const snap = snapshot(qc, regNo);
+      bumpCourses(qc, courseCode, +1);                              // seat count rises instantly
+      return { snap };
+    },
+    onError: (_e, _v, ctx) =&gt; ctx?.snap.forEach(([key, data]) =&gt; qc.setQueryData(key, data)), // rollback
+    onSettled: (_d, _e, { regNo }) =&gt; {                             // the server is the source of truth
+      qc.invalidateQueries({ queryKey: [&#x27;courses&#x27;] });
+      qc.invalidateQueries({ queryKey: registrationsKey(regNo) });
+    },
+  });
+}</pre></div><div class="two"><figure style="width:100%"><img src="screenshots/12-optimistic-pending.png"><figcaption>Figure 5.5 — Duplicate registration, request in flight: AIC365 jumps 18/30 → 19/30 instantly.</figcaption></figure><figure style="width:100%"><img src="screenshots/12-optimistic-rolled-back.png"><figcaption>Figure 5.6 — The API answers 409 ALREADY_REGISTERED: the count snaps back to 18/30 and the error is shown.</figcaption></figure></div><figure style="width:70%"><img src="screenshots/12-register-success.png"><figcaption>Figure 5.7 — A successful optimistic registration (CSC336) confirmed by the server.</figcaption></figure><p><b>Rollback proven by automated tests</b> (<code>e2e/optimistic.spec.ts</code>, all passing). The registration request is held for 1.5 s with <code>page.route</code> so the intermediate states can be asserted:</p>
+<ul><li><b>Full course (genuine race):</b> a one-seat course is shown as 0/1; another student then takes the last seat through the API; clicking Register shows <code>1/1</code> (optimistic) → alert <code>COURSE_FULL</code> → <code>0/1</code> (rolled back to the snapshot) → <code>1/1</code> after the refetch, and the button becomes disabled.</li>
+<li><b>Duplicate:</b> AIC365 (already registered) shows n+1, then <code>ALREADY_REGISTERED</code>, then the original value.</li>
+<li><b>Drop:</b> the row disappears and the credit total falls by 3 before the server has answered.</li></ul><div class="code"><div class="fn">e2e/optimistic.spec.ts — the full-course rollback test</div><pre>test(&#x27;a full course: seat count jumps up, then snaps back with COURSE_FULL&#x27;, async ({ page, request }) =&gt; {
+  // a 1-seat course; the page sees it open, then another student takes the last seat (a real race)
+  const admin = { Authorization: `Bearer ${await adminToken(request)}` };
+  await request.delete(`${API}/api/v1/courses/RCE101`, { headers: admin });
+  await request.post(`${API}/api/v1/courses`, { headers: admin,
+    data: { code: &#x27;RCE101&#x27;, title: &#x27;Race Condition Lab&#x27;, department: &#x27;CS&#x27;, creditHours: 1, capacity: 1 } });
+  try {
+    await login(page, &#x27;zain@example.com&#x27;);
+    await page.goto(&#x27;/courses?department=CS&#x27;);
+    await expect(enrolment(page, &#x27;RCE101&#x27;)).toHaveText(&#x27;0/1&#x27;);
+    await request.post(`${API}/api/v1/students/FA23-BCS-045/registrations`, { headers: admin, data: { courseCode: &#x27;RCE101&#x27; } });
+
+    await slowRegistrations(page);
+    await page.route(&#x27;**/crs/api/v1/courses?**&#x27;, async route =&gt; { await new Promise(r =&gt; setTimeout(r, 1500)); await route.continue(); });
+    await page.getByRole(&#x27;row&#x27;, { name: /RCE101/ }).getByRole(&#x27;button&#x27;, { name: /register/i }).click();
+    await expect(enrolment(page, &#x27;RCE101&#x27;)).toHaveText(&#x27;1/1&#x27;);                 // optimistic +1
+    await expect(page.locator(&#x27;#main&#x27;).getByRole(&#x27;alert&#x27;)).toContainText(&#x27;COURSE_FULL&#x27;);
+    await expect(enrolment(page, &#x27;RCE101&#x27;)).toHaveText(&#x27;0/1&#x27;);                 // rolled back to the snapshot
+    await expect(enrolment(page, &#x27;RCE101&#x27;)).toHaveText(&#x27;1/1&#x27;, { timeout: 10_000 }); // refetched server truth
+    await expect(page.getByRole(&#x27;row&#x27;, { name: /RCE101/ }).getByRole(&#x27;button&#x27;)).toBeDisabled();
+  } finally {
+    await request.delete(`${API}/api/v1/students/FA23-BCS-045/registrations/RCE101`, { headers: admin });
+    await request.delete(`${API}/api/v1/courses/RCE101`, { headers: admin });
+  }
+});</pre></div><h2>5.3 Task 3 — Admin-only <code>/admin/roles</code>, enforced three times</h2>
+<p><b>What was built.</b> <code>RolesManager</code> lists users with <code>useQuery(['users'])</code> and changes a role with <code>useMutation</code> (<code>PATCH /api/v1/users/:id/role</code>), invalidating <code>['users']</code> on success. Each select has an accessible label ("Role for Ali Hassan"). The rule is enforced at three independent layers:</p>
+<table class="t"><tr><th>#</th><th>Layer</th><th>Where</th><th>Effect for a student</th></tr>
+<tr><td>1</td><td>Middleware</td><td><code>src/middleware.ts</code> → <code>authorized()</code> in <code>src/auth.ts</code></td><td>redirected to /login before rendering</td></tr>
+<tr><td>2</td><td>Server re-check</td><td><code>requireAdmin()</code> in the admin layout and the roles page</td><td>redirect even if a matcher is wrong or bypassed</td></tr>
+<tr><td>3</td><td>API</td><td><code>requireRole('admin')</code> on <code>/api/v1/users</code></td><td>403 FORBIDDEN even when calling the API directly</td></tr></table>
+<p>The admin link is also hidden for non-admins, but that is cosmetics, not security. The API additionally refuses an admin demoting themself (409 <code>SELF_DEMOTION</code>). The E2E test "admin changes a role; a student is refused at every gate" checks all three layers. <i>Bonus (silent token refresh) was not attempted.</i></p><div class="two"><div class="code"><div class="fn">src/lib/admin.ts — gate 2</div><pre>import &#x27;server-only&#x27;;
+import { redirect } from &#x27;next/navigation&#x27;;
+import { auth } from &#x27;@/auth&#x27;;
+
+// gate 2 of 3: re-check the role on the server, whatever the middleware did
+export async function requireAdmin() {
+  const session = await auth();
+  if (session?.user.role !== &#x27;admin&#x27;) redirect(&#x27;/login?callbackUrl=/admin&#x27;);
+  return session;
+}</pre></div><div class="code"><div class="fn">crs-api users.routes.js — gate 3</div><pre>r.patch(&#x27;/:id/role&#x27;, requireRole(&#x27;admin&#x27;), async (req, res) =&gt; {
+  const { role } = req.body || {};
+  if (![&#x27;student&#x27;, &#x27;teacher&#x27;, &#x27;admin&#x27;].includes(role)) {
+    throw new AppError(422, &#x27;VALIDATION_FAILED&#x27;, &#x27;Request body is invalid&#x27;, [{ field: &#x27;role&#x27;, message: &#x27;role must be student, teacher or admin&#x27; }]);
+  }
+  if (!mongoose.isValidObjectId(req.params.id)) throw notFound(&#x27;User&#x27;);
+  if (req.params.id === req.user.sub &amp;&amp; role !== &#x27;admin&#x27;) {
+    throw new AppError(409, &#x27;SELF_DEMOTION&#x27;, &#x27;Admins cannot remove their own admin role&#x27;);
+  }
+  const user = await User.findByIdAndUpdate(req.params.id, { role }, { new: true });
+  if (!user) throw notFound(&#x27;User&#x27;);
+  logger.info({ event: &#x27;user.role.changed&#x27;, userId: req.params.id, role, by: req.user.sub }, &#x27;role changed&#x27;);
+  res.json({ data: user });
+});</pre></div></div><div class="two"><figure style="width:100%"><img src="screenshots/12-admin-roles-changed.png"><figcaption>Figure 5.8 — /admin/roles: Ali Hassan changed to teacher via the mutation.</figcaption></figure><figure style="width:100%"><img src="screenshots/12-student-refused-admin.png"><figcaption>Figure 5.9 — A signed-in student opening /admin/roles is sent to /login.</figcaption></figure></div><figure style="width:60%"><img src="screenshots/12-login-wrong-password.png"><figcaption>Figure 5.10 — Credentials sign-in: a wrong password shows an error.</figcaption></figure><div class="viva"><h4>Viva answers</h4><p><b>Q. Why is a query key an array containing the filter?</b><br>The key identifies the cached data. <code>['courses', { department, page }]</code> gives each filter/page combination its own cache entry, so changing the filter changes the key and fetches the right data, going back re-uses the cache, and <code>invalidateQueries({ queryKey: ['courses'] })</code> still matches all of them by prefix.</p><p><b>Q. Why does the optimistic update still invalidate?</b><br>The optimistic value is only a guess. Other students change enrolment at the same time (the full-course race test shows this), and the server may normalise data. <code>onSettled</code> re-fetches so the screen ends on the server's truth, whether the mutation succeeded or failed.</p><p><b>Q. Why is middleware not enough?</b><br>Matchers are easy to get wrong, middleware has had bypass vulnerabilities in some Next.js versions, and anyone can call the API without the web app. So the page re-checks with <code>auth()</code>, and the API enforces roles itself.</p></div></section><section><h1>6. Lab 13 — Testing and Deployment</h1><h2>6.1 Task 1 — Six (ten) component, form and hook tests, green in CI</h2>
+<p><b>What was built.</b> Jest is configured with <code>next/jest</code> (SWC transform, <code>@/</code> alias, jsdom). Tests query by role and label, never by CSS class. jsdom has no <code>fetch</code>, so <code>jest.setup.ts</code> installs a stub that each test replaces with <code>jest.spyOn(global, 'fetch')</code>. Hook tests create a fresh <code>QueryClient</code> with <code>retry: false</code> for every test. The Server Action is mocked in the form tests, so no network or Auth.js is involved.</p>
+<table class="t"><tr><th>Required</th><th>Test</th><th>File</th></tr>
+<tr><td>Component ×2</td><td>full course shows "0 seats left" and disables Register; open course calls <code>onRegister('CSC336')</code></td><td><code>CourseRow.test.tsx</code></td></tr>
+<tr><td>Form validation ×2</td><td>bad registration number; empty semester + malformed course code (action never called)</td><td><code>RegistrationForm.test.tsx</code></td></tr>
+<tr><td>Hook success</td><td><code>useCourses('CS', 2)</code> returns data and requests <code>?page=2&amp;limit=10&amp;department=CS</code></td><td><code>hooks.test.tsx</code></td></tr>
+<tr><td>Hook failure</td><td>API 500 → <code>isError</code> with message "API 500"</td><td><code>hooks.test.tsx</code></td></tr>
+<tr><td>Extra ×4</td><td>profile server-error mapping, profile zod errors, health route down (503) and ok (200)</td><td><code>ProfileForm.test.tsx</code>, <code>api/health/route.test.ts</code></td></tr></table><div class="two"><div class="code"><div class="fn">src/features/courses/hooks.test.tsx</div><pre>// Lab 13 Task 1: data-hook success and failure with a mocked network and a fresh client per test
+import { QueryClient, QueryClientProvider } from &#x27;@tanstack/react-query&#x27;;
+import { renderHook, waitFor } from &#x27;@testing-library/react&#x27;;
+import { useCourses } from &#x27;./hooks&#x27;;
+
+const wrapper = ({ children }: { children: React.ReactNode }) =&gt; (
+  &lt;QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}&gt;
+    {children}
+  &lt;/QueryClientProvider&gt;
+);
+const json = (body: unknown, status = 200) =&gt;
+  ({ ok: status &gt;= 200 &amp;&amp; status &lt; 300, status, json: async () =&gt; body }) as Response;
+
+afterEach(() =&gt; jest.restoreAllMocks());
+
+test(&#x27;success: returns the courses and requests the filtered, paginated URL&#x27;, async () =&gt; {
+  const fetchSpy = jest.spyOn(global, &#x27;fetch&#x27;).mockResolvedValue(json({
+    data: [{ code: &#x27;CSC337&#x27;, title: &#x27;Advanced Web&#x27;, department: &#x27;CS&#x27;, creditHours: 3, enrolled: 1, capacity: 40 }],
+    meta: { page: 2, limit: 10, total: 11, totalPages: 2 } }));
+  const { result } = renderHook(() =&gt; useCourses(&#x27;CS&#x27;, 2), { wrapper });
+  await waitFor(() =&gt; expect(result.current.isSuccess).toBe(true));
+  expect(result.current.data?.data[0].code).toBe(&#x27;CSC337&#x27;);
+  expect(fetchSpy).toHaveBeenCalledWith(&#x27;/crs/api/v1/courses?page=2&amp;limit=10&amp;department=CS&#x27;);
+});
+
+test(&#x27;failure: an API 500 puts the query in the error state with the status in the message&#x27;, async () =&gt; {
+  jest.spyOn(global, &#x27;fetch&#x27;).mockResolvedValue(json({ error: { code: &#x27;INTERNAL&#x27; } }, 500));
+  const { result } = renderHook(() =&gt; useCourses(null, 1), { wrapper });
+  await waitFor(() =&gt; expect(result.current.isError).toBe(true));
+  expect(result.current.error?.message).toBe(&#x27;API 500&#x27;);
+});</pre></div><div class="code"><div class="fn">RegistrationForm.test.tsx</div><pre>// Lab 13 Task 1: two form-validation tests (the Server Action is mocked: no network, no Auth.js)
+import { render, screen } from &#x27;@testing-library/react&#x27;;
+import userEvent from &#x27;@testing-library/user-event&#x27;;
+import RegistrationForm from &#x27;./RegistrationForm&#x27;;
+import { registerCourse } from &#x27;./actions&#x27;;
+
+jest.mock(&#x27;./actions&#x27;, () =&gt; ({ registerCourse: jest.fn() }));
+const action = registerCourse as jest.Mock;
+
+beforeEach(() =&gt; action.mockReset());
+
+test(&#x27;rejects a bad registration number&#x27;, async () =&gt; {
+  const user = userEvent.setup();
+  render(&lt;RegistrationForm /&gt;);
+  await user.type(screen.getByLabelText(/registration number/i), &#x27;bad&#x27;);
+  await user.click(screen.getByRole(&#x27;button&#x27;, { name: /register/i }));
+  expect(await screen.findByText(/format: fa23-bcs-045/i)).toBeInTheDocument();
+  expect(action).not.toHaveBeenCalled();
+});
+
+test(&#x27;rejects an empty semester and a malformed course code&#x27;, async () =&gt; {
+  const user = userEvent.setup();
+  render(&lt;RegistrationForm /&gt;);
+  await user.type(screen.getByLabelText(/registration number/i), &#x27;FA23-BAI-058&#x27;);
+  await user.type(screen.getByLabelText(/course code/i), &#x27;CS-337&#x27;);
+  await user.click(screen.getByRole(&#x27;button&#x27;, { name: /register/i }));
+  expect(await screen.findByText(/semester 1–8/i)).toBeInTheDocument();
+  expect(screen.getByText(/format: csc337/i)).toBeInTheDocument();
+  expect(screen.getByLabelText(/semester/i)).toHaveAttribute(&#x27;aria-invalid&#x27;, &#x27;true&#x27;);
+  expect(action).not.toHaveBeenCalled();
+});</pre></div></div><div class="two"><figure style="width:100%"><img src="screenshots/term-web-jest.png"><figcaption>Figure 6.1 — npm test: 10 tests in 5 suites pass.</figcaption></figure><figure style="width:100%"><img src="screenshots/term-lint.png"><figcaption>Figure 6.2 — Type-check and ESLint clean (the CI lint step).</figcaption></figure></div><div class="code"><div class="fn">crs-web/.github/workflows/ci.yml — lint, test and build on every push</div><pre># Lab 13.5: lint, unit/component tests and a production build on every push. Copy .github/ to the crs-web repo root.
+name: ci
+on: [push, pull_request]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test -- --ci
+      - run: npm run build
+        env:
+          AUTH_SECRET: ci-only-secret   # a throwaway value; real secrets live in the repository&#x27;s Secrets</pre></div><div class="ph"><div class="phh">📷 Screenshot to add: GitHub Actions — green "ci" run for crs-web</div><ol><li>Push crs-web (with the .github folder at the repository root) to GitHub.</li><li>Open the repository → Actions → the "ci" workflow run for that push.</li><li>Screenshot the run page showing the green ✓ for npm ci, lint, test and build.</li></ol><div class="phbox">Paste screenshot here</div></div><h2>6.2 Task 2 — Playwright: the registration journey and the wrong-password test</h2>
+<p><b>What was built.</b> <code>playwright.config.ts</code> follows the manual (<code>baseURL</code> 3001, <code>webServer</code> that builds and starts the production server, <code>trace: 'on-first-retry'</code>). State is reset before the journey (the CSC336 registration is dropped through the API) so the test can run again without <code>ALREADY_REGISTERED</code>. Locators are role- and label-based only. Besides the two required tests, the suite proves Lab 10 Task 2, Lab 12 Tasks 2–3 and Lab 11 Task 3.</p><div class="code"><div class="fn">e2e/register.spec.ts — the two required tests</div><pre>// Lab 13 Task 2: the end-to-end journey plus the wrong-password test
+import { test, expect } from &#x27;@playwright/test&#x27;;
+import { dropIfRegistered, login } from &#x27;./helpers&#x27;;
+
+test.beforeEach(async ({ request }) =&gt; { await dropIfRegistered(request, &#x27;FA23-BAI-058&#x27;, &#x27;CSC336&#x27;); });
+
+test(&#x27;student signs in and registers for a course&#x27;, async ({ page }) =&gt; {
+  await login(page, &#x27;zain@example.com&#x27;);
+  await page.goto(&#x27;/courses&#x27;);
+  await page.getByRole(&#x27;row&#x27;, { name: /CSC336/ }).getByRole(&#x27;button&#x27;, { name: /register/i }).click();
+  await expect(page.getByRole(&#x27;status&#x27;)).toContainText(/registered/i);
+  await page.goto(&#x27;/dashboard&#x27;);
+  await expect(page.getByRole(&#x27;row&#x27;, { name: /CSC336/ })).toBeVisible();
+});
+
+test(&#x27;login with a wrong password shows an error and stays on /login&#x27;, async ({ page }) =&gt; {
+  await page.goto(&#x27;/login&#x27;);
+  await page.getByLabel(&#x27;Email&#x27;).fill(&#x27;zain@example.com&#x27;);
+  await page.getByLabel(&#x27;Password&#x27;).fill(&#x27;wrong-password&#x27;);
+  await page.getByRole(&#x27;button&#x27;, { name: &#x27;Sign in&#x27; }).click();
+  await expect(page.locator(&#x27;#main&#x27;).getByRole(&#x27;alert&#x27;)).toHaveText(&#x27;Invalid email or password&#x27;);
+  await expect(page).toHaveURL(/\/login/);
+});</pre></div><div class="two"><figure style="width:100%"><img src="screenshots/term-e2e.png"><figcaption>Figure 6.3 — npx playwright test: 10 passed.</figcaption></figure><figure style="width:100%"><img src="screenshots/13-playwright-report.png"><figcaption>Figure 6.4 — Playwright HTML report: 10 passed, 0 failed, 0 flaky.</figcaption></figure></div><h2>6.3 Task 3 — Vercel deployment</h2>
+<p>The project is ready to deploy: the build no longer needs an API at build time (the <code>NEXT_PHASE</code> guard in <code>lib/api.ts</code> and a <code>try/catch</code> in <code>generateStaticParams</code>), all secrets are server-only, and <code>/api/health</code> reports whether the API is reachable (Figure 6.5). The deployment itself has to be made from the student's own GitHub and Vercel accounts. The steps are in <code>crs-web/docs/DEPLOYMENT.md</code>.</p>
+<table class="t"><tr><th>Variable</th><th>Server-only or public</th><th>Scope</th><th>Value source</th></tr>
+<tr><td><code>API_URL</code></td><td>server-only</td><td>Production + Preview</td><td>public URL of the deployed CRS API (Render / tunnel)</td></tr>
+<tr><td><code>API_KEY</code></td><td>server-only</td><td>Production + Preview</td><td>same value as the API's <code>API_KEY</code></td></tr>
+<tr><td><code>AUTH_SECRET</code></td><td>server-only</td><td>Production + Preview (different values)</td><td><code>npx auth secret</code> — a new value, never the local one</td></tr>
+<tr><td><code>AUTH_TRUST_HOST</code></td><td>server-only</td><td>Production + Preview</td><td><code>true</code></td></tr>
+<tr><td><code>REVALIDATE_SECRET</code></td><td>server-only</td><td>Production</td><td><code>openssl rand -hex 32</code></td></tr></table><figure style="width:55%"><img src="screenshots/14-web-health-down.png"><figcaption>Figure 6.5 — /api/health with the API stopped: {"status":"down"} and HTTP 503 (200 "ok" when it is up).</figcaption></figure><table class="t"><tr><th>Item to submit</th><th>Value</th></tr><tr><td>Preview URL</td><td>____________________________________</td></tr><tr><td>Production URL</td><td>____________________________________</td></tr></table><div class="ph"><div class="phh">📷 Screenshot to add: Vercel — rollback</div><ol><li>Deploy crs-web on Vercel (Add New → Project → import the repo) and set the variables above.</li><li>Merge a visibly broken change to main so production redeploys.</li><li>Deployments → previous production build → ⋯ → Instant Rollback; screenshot the confirmation and the restored page.</li></ol><div class="phbox">Paste screenshot here</div></div><div class="viva"><h4>Viva answers</h4><p><b>Q. Why role-based queries?</b><br>They find elements the way a user or a screen reader does (<code>getByRole('button', { name: /register/i })</code>), so tests fail when behaviour or accessibility breaks but survive a refactor of markup or CSS classes. They also push the UI to be accessible.</p><p><b>Q. Why retry: false in tests?</b><br>TanStack Query retries failed queries by default. In the failure test the error state would only appear after the retries and their back-off, so the test would be slow or time out. A fresh client per test also stops cache sharing between tests.</p><p><b>Q. Preview vs production deployment, and where do secrets live?</b><br>Every branch or pull request gets its own preview URL built with the Preview-scoped variables. Merging to main builds the production deployment on the stable domain. Secrets live in Vercel's project environment variables (and GitHub Secrets for CI), never in the repository, the YAML or a <code>NEXT_PUBLIC_</code> variable.</p></div></section><section><h1>7. Lab 14 — API Testing and Structured Logging</h1><p><b>Foundation (Activities 14.1–14.5).</b> <code>src/utils/logger.js</code> is a pino logger with <code>base: { service: 'crs-api' }</code>, a <code>redact</code> list and a <code>mixin()</code> that adds the correlation id from <code>AsyncLocalStorage</code> to every line. In tests it writes into an in-memory array instead of stdout. <code>src/middleware/correlation.js</code> is the first middleware: it accepts a client <code>x-correlation-id</code> only if it matches <code>/^[A-Za-z0-9._-]{1,64}$/</code> (otherwise it generates <code>req-&lt;uuid&gt;</code>), echoes it in the response header, and runs the rest of the request inside <code>als.run()</code>. Tests call <code>createApp()</code> directly with Supertest (no port). A Jest <code>globalSetup</code> uses <code>MONGO_URI</code> if set (the CI mongo service) or starts an in-memory MongoDB.</p><div class="two"><div class="code"><div class="fn">crs-api/src/utils/logger.js</div><pre>// Lab 14.1: structured JSON logger with a correlation id carried by AsyncLocalStorage
+const pino = require(&#x27;pino&#x27;);
+const { AsyncLocalStorage } = require(&#x27;node:async_hooks&#x27;);
+
+const als = new AsyncLocalStorage();
+const lines = []; // captured log lines, used only by tests
+const raw = [];   // the exact serialised text, so tests can grep it for secrets
+
+const stream = process.env.NODE_ENV === &#x27;test&#x27;
+  ? { write: s =&gt; { raw.push(s); lines.push(JSON.parse(s)); } }
+  : process.stdout;
+
+const logger = pino({
+  level: process.env.LOG_LEVEL || &#x27;info&#x27;,
+  base: { service: &#x27;crs-api&#x27; },
+  redact: {
+    paths: [&#x27;req.headers.authorization&#x27;, &#x27;headers.authorization&#x27;, &#x27;authorization&#x27;,
+      &#x27;password&#x27;, &#x27;*.password&#x27;, &#x27;accessToken&#x27;, &#x27;*.accessToken&#x27;, &#x27;token&#x27;],
+    censor: &#x27;[REDACTED]&#x27;,
+  },
+  mixin() { // runs on every log call
+    const store = als.getStore();
+    return store ? { correlationId: store.correlationId } : {};
+  },
+}, stream);
+
+module.exports = { logger, als, lines, raw };</pre></div><div class="code"><div class="fn">crs-api/src/middleware/correlation.js</div><pre>// Lab 14.1: first middleware. Creates (or safely accepts) the correlation id and logs the request.
+const crypto = require(&#x27;node:crypto&#x27;);
+const { logger, als } = require(&#x27;../utils/logger&#x27;);
+
+const SAFE = /^[A-Za-z0-9._-]{1,64}$/; // reject anything that could pollute logs
+
+module.exports = function correlation(req, res, next) {
+  const incoming = req.get(&#x27;x-correlation-id&#x27;);
+  const correlationId = incoming &amp;&amp; SAFE.test(incoming) ? incoming : `req-${crypto.randomUUID()}`;
+  req.id = correlationId;
+  res.set(&#x27;x-correlation-id&#x27;, correlationId); // echoed so clients can quote it in bug reports
+  const start = process.hrtime.bigint();
+
+  als.run({ correlationId }, () =&gt; {
+    logger.info({ method: req.method, path: req.originalUrl }, &#x27;request received&#x27;);
+    res.on(&#x27;finish&#x27;, () =&gt; {
+      logger.info({
+        method: req.method,
+        path: req.baseUrl + (req.route ? req.route.path : &#x27;&#x27;), // route pattern, not the raw URL
+        status: res.statusCode,
+        durationMs: Math.round(Number(process.hrtime.bigint() - start) / 1e6),
+      }, &#x27;request completed&#x27;);
+    });
+    next();
+  });
+};</pre></div></div><h2>7.1 Task 1 — The 404 contract</h2>
+<p><code>tests/task1-notfound.test.js</code> covers the happy path (200, full body, no internal <code>_id</code>, case-insensitive code) and the unknown code, asserting the exact body <code>{ error: { status: 404, code: 'NOT_FOUND' } }</code>, that nothing else is returned (<code>Object.keys(body) == ['error']</code>) and that the correlation header is present. The Postman collection script gained <i>"Task1 - Get course by code"</i> in <b>01_Success</b> and <i>"Task1 - Unknown course is 404 NOT_FOUND"</i> in <b>02_Validation</b>.</p><div class="code"><div class="fn">tests/task1-notfound.test.js (excerpt)</div><pre>describe(&#x27;GET /api/v1/courses/:code&#x27;, () =&gt; {
+  test(&#x27;happy path: 200 with the full course body&#x27;, async () =&gt; {
+    const res = await request(app).get(&#x27;/api/v1/courses/TST404&#x27;);
+    expect(res.status).toBe(200);
+    expect(res.headers[&#x27;content-type&#x27;]).toMatch(/application\/json/);
+    expect(res.body.data).toMatchObject({ ...course, enrolled: 0 });
+    expect(res.body.data).not.toHaveProperty(&#x27;_id&#x27;);
+  });
+
+  test(&#x27;lower-case code resolves to the same course&#x27;, async () =&gt; {
+    const res = await request(app).get(&#x27;/api/v1/courses/tst404&#x27;);
+    expect(res.status).toBe(200);
+    expect(res.body.data.code).toBe(&#x27;TST404&#x27;);
+  });
+
+  test(&#x27;unknown code: 404 with the exact error contract&#x27;, async () =&gt; {
+    const res = await request(app).get(&#x27;/api/v1/courses/ZZZ999&#x27;);
+    expect(res.status).toBe(404);
+    expect(res.body).toMatchObject({ error: { status: 404, code: &#x27;NOT_FOUND&#x27; } });
+    expect(Object.keys(res.body)).toEqual([&#x27;error&#x27;]);   // nothing else leaks (no stack, no data)
+    expect(res.headers[&#x27;x-correlation-id&#x27;]).toBeDefined();
+  });
+});</pre></div><div class="code"><div class="fn">scripts/buildCollection.js — Task 1 requests</div><pre>      // Task 1: happy path of GET one course
+      req(&#x27;Task1 - Get course by code&#x27;, &#x27;GET&#x27;, &#x27;/api/v1/courses/PMN101&#x27;, { auth: false, tests: [status(200),
+        &quot;pm.test(&#x27;body is the course&#x27;, () =&gt; { const d = pm.response.json().data; pm.expect(d.code).to.eql(&#x27;PMN101&#x27;); pm.expect(d.enrolled).to.eql(0); });&quot;] }),</pre></div><h2>7.2 Task 2 — PATCH matrix</h2>
+<p><code>PATCH /api/v1/courses/:code</code> (teacher/admin) rejects changes to <code>code</code> (and the server-owned <code>enrolled</code> counter) with <code>422 READ_ONLY_FIELD</code>, validates the remaining fields with the same rules as POST (partial mode), refuses a capacity below the current enrolment, and returns 404 for an unknown course. <code>tests/task2-patch.test.js</code> has <b>six</b> cases: valid change 200 (and persisted), changing code 422 <code>READ_ONLY_FIELD</code> (and nothing changed), unknown course 404, student token 403 <code>FORBIDDEN</code>, invalid value 422 <code>VALIDATION_FAILED</code> naming the field, and no token 401. Matching Postman requests: <i>Task2 - PATCH valid change</i> (01_Success), <i>PATCH code is READ_ONLY_FIELD</i> and <i>PATCH unknown course is 404</i> (02_Validation), and <i>PATCH as student is 403</i> (03_Auth, using a <code>studentToken</code> saved by a second login request).</p><div class="two"><div class="code"><div class="fn">courses.routes.js — PATCH</div><pre>r.patch(&#x27;/:code&#x27;, authenticate, requireRole(&#x27;teacher&#x27;, &#x27;admin&#x27;), async (req, res) =&gt; {
+  const body = req.body &amp;&amp; typeof req.body === &#x27;object&#x27; ? req.body : {};
+  // Lab 14 Task 2: code (and the server-owned counter) are read-only
+  const readOnly = [&#x27;code&#x27;, &#x27;enrolled&#x27;].filter(f =&gt; body[f] !== undefined);
+  if (readOnly.length) {
+    throw new AppError(422, &#x27;READ_ONLY_FIELD&#x27;, &#x27;Field cannot be changed&#x27;,
+      readOnly.map(field =&gt; ({ field, message: `${field} is read-only` })));
+  }
+  const changes = validate(&#x27;course&#x27;, body, { partial: true });
+  if (!Object.keys(changes).length) {
+    throw new AppError(422, &#x27;VALIDATION_FAILED&#x27;, &#x27;Request body is invalid&#x27;, [{ field: &#x27;body&#x27;, message: &#x27;no updatable fields&#x27; }]);
+  }
+  if (!CODE.test(req.params.code)) throw new AppError(404, &#x27;NOT_FOUND&#x27;, &#x27;Course not found&#x27;);
+  res.json({ data: await svc.update(req.params.code.toUpperCase(), changes) });
+});</pre></div><div class="code"><div class="fn">task2-patch.test.js (one case)</div><pre>  test(&#x27;changing code returns 422 READ_ONLY_FIELD and changes nothing&#x27;, async () =&gt; {
+    const res = await patch(&#x27;TST201&#x27;, { code: &#x27;TST299&#x27; });
+    expect(res.status).toBe(422);
+    expect(res.body.error.code).toBe(&#x27;READ_ONLY_FIELD&#x27;);
+    expect(res.body.error.details.map(d =&gt; d.field)).toContain(&#x27;code&#x27;);
+    expect((await request(app).get(&#x27;/api/v1/courses/TST299&#x27;)).status).toBe(404);
+  });</pre></div></div><figure style="width:72%"><img src="screenshots/term-newman.png"><figcaption>Figure 7.1 — Newman runs the Postman collection headless: 16 requests, 56 assertions, 0 failed, exit code 0. Task 1 and Task 2 requests are included.</figcaption></figure><h2>7.3 Task 3 — Log redaction and levels</h2>
+<p><code>tests/task3-logging.test.js</code> proves four things against the captured log lines: (1) a successful login, even one that sends an <code>Authorization</code> header, never writes the password, the issued access token or the header into <i>any</i> line (checked on the raw serialised text, not just parsed fields); (2) the redact list masks <code>password</code>, <code>accessToken</code> and <code>req.headers.authorization</code> even if a developer logs them by mistake; (3) a failed login produces a <b>warn</b> (level 40) line with the email and without the password; (4) an unhandled error (a test-only route that throws) produces an <b>error</b> (level 50) line carrying the same correlation id as the request's other lines, while the client receives only <code>500 INTERNAL</code> with no internals.</p><div class="code"><div class="fn">tests/task3-logging.test.js (one of the four tests)</div><pre>test(&#x27;an unhandled error produces an error line with the same correlation id as the request&#x27;, async () =&gt; {
+  const res = await request(app).get(&#x27;/__test/boom&#x27;).set(&#x27;x-correlation-id&#x27;, &#x27;boom-001&#x27;);
+  expect(res.status).toBe(500);
+  expect(res.body.error.code).toBe(&#x27;INTERNAL&#x27;);
+  expect(res.body.error.message).not.toMatch(/boom/);   // internals are not leaked to the client
+  const mine = byId(&#x27;boom-001&#x27;);
+  const err = mine.find(l =&gt; l.level === 50);
+  expect(err).toBeDefined();
+  expect(err.msg).toBe(&#x27;unhandled error&#x27;);
+  expect(err.correlationId).toBe(res.headers[&#x27;x-correlation-id&#x27;]);
+  expect(mine.map(l =&gt; l.msg)).toEqual([&#x27;request received&#x27;, &#x27;unhandled error&#x27;, &#x27;request completed&#x27;]);
+});</pre></div><figure style="width:92%"><img src="screenshots/term-trace.png"><figcaption>Figure 7.2 — One traced request (correlation id task4-FA23-BAI-058) and the grep output: route → service (data layer, no access to req) → route, joined by one id.</figcaption></figure><figure style="width:92%"><img src="screenshots/term-warn.png"><figcaption>Figure 7.3 — A failed login in the live server log: level 40 (warn), email present, no password.</figcaption></figure><h2>7.4 Task 4 — CI gate</h2>
+<p><code>crs-api/.github/workflows/api-tests.yml</code> starts MongoDB 7 as a service, runs <code>npm test</code>, seeds the users, builds the collection and runs <code>start-server-and-test start http://localhost:3000/health newman:run</code> on every push and pull request. Any failing Jest test or Newman assertion makes the job red. The same gate was exercised locally: a deliberately broken assertion makes Jest and Newman exit with 1, and fixing it returns 0.</p><div class="code"><div class="fn">crs-api/.github/workflows/api-tests.yml</div><pre># Lab 14 Task 4: CI gate. Copy .github/ to the root of your crs-api repository.
+name: api-tests
+on: [push, pull_request]
+jobs:
+  api:
+    runs-on: ubuntu-latest
+    services:
+      mongo:
+        image: mongo:7
+        ports: [&#x27;27017:27017&#x27;]
+    env:
+      MONGO_URI: mongodb://127.0.0.1:27017/crs_test
+      JWT_ACCESS_SECRET: ci-only-secret
+      API_KEY: ci-only-key
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm test
+      - run: npm run seed
+      - run: node scripts/buildCollection.js &amp;&amp; npx start-server-and-test start http://localhost:3000/health newman:run</pre></div><div class="two"><figure style="width:100%"><img src="screenshots/term-jest-red-green.png"><figcaption>Figure 7.4 — Local red → green: broken assertion fails (exit 1), fixed test passes (exit 0).</figcaption></figure><figure style="width:100%"><img src="screenshots/term-newman-red.png"><figcaption>Figure 7.5 — Newman with one broken expectation: 1 failed assertion, exit code 1.</figcaption></figure></div><div class="ph"><div class="phh">📷 Screenshot to add: GitHub Actions — red run then green run (api-tests)</div><ol><li>Push crs-api with .github/workflows/api-tests.yml at the repository root.</li><li>Break one assertion (e.g. expect 400 in tests/task1-notfound.test.js), push, and screenshot the red ✗ run.</li><li>Revert the change, push again, and screenshot the green ✓ run.</li></ol><div class="phbox">Paste screenshot here</div></div><div class="viva"><h4>Viva answers</h4><p><b>Q. Why call createApp() instead of starting a server in the tests?</b><br>Supertest passes the Express app straight to an ephemeral in-process handler: no port to pick, no port clashes in parallel CI jobs, no start-up wait, and nothing to shut down. The tests are faster and deterministic, and they exercise the real middleware chain.</p><p><b>Q. Why does the correlation id live in AsyncLocalStorage instead of being passed as a parameter?</b><br>Deep layers (services, the data layer) never receive <code>req</code>. Threading an id through every function signature is noisy and easy to forget. AsyncLocalStorage carries the id across every <code>await</code> of that request automatically, and the logger's <code>mixin()</code> adds it to every line (Figure 7.2, the middle line).</p><p><b>Q. Why validate the client-supplied id?</b><br>It is attacker-controlled input written into the logs. Without the strict pattern, a caller could inject newlines (forging fake log lines), huge strings (log flooding or cost) or control characters. Invalid ids are replaced with a fresh <code>req-&lt;uuid&gt;</code> (tested).</p><p><b>Q. Why test error codes and not only status numbers?</b><br>Many different failures share a status (422 can be <code>VALIDATION_FAILED</code> or <code>READ_ONLY_FIELD</code>; 409 can be <code>COURSE_FULL</code> or <code>ALREADY_REGISTERED</code>), and the web app branches on the code to choose a message or field. The error body is a contract with clients, so the tests pin it.</p><p><b>Q. What must never appear in a log line, and which levels would you alert on?</b><br>Passwords, tokens and Authorization headers, session cookies, full card numbers and other personal secrets. Alert on <b>error/fatal</b> (50/60) immediately, and on a rising rate of <b>warn</b> (40) such as many failed logins from one source.</p></div></section><section><h1>8. Appendix — project structure, notes and limitations</h1>
+<pre class="cmdblock">AWT_Lab_Assignment_04/
+├── crs-api/                         Express 5 CRS API
+│   ├── src/app.js                   createApp() factory (correlation → json → routes → 404 → error handler)
+│   ├── src/middleware/              correlation.js · auth.js (JWT + roles + API key) · error.js
+│   ├── src/routes/ services/ models/  courses · registrations · auth · users
+│   ├── src/utils/logger.js          pino + AsyncLocalStorage + redaction
+│   ├── scripts/seed.js · buildCollection.js
+│   ├── postman/                     crs.collection.json · local.env.json (generated)
+│   ├── tests/                       courses · tracing · task1-notfound · task2-patch · task3-logging · registrations
+│   └── .github/workflows/api-tests.yml
+├── crs-web/                         Next.js 15 App Router
+│   ├── src/app/(app)/               courses, courses/[code], dashboard, register, profile, admin/(reports, users, roles)
+│   ├── src/app/(auth)/login         route group without the shell
+│   ├── src/features/                courses · registration · dashboard · profile · admin · auth
+│   ├── src/components/ui|shell      shadcn primitives · AppShell, ThemeToggle, UserMenu
+│   ├── src/auth.ts · middleware.ts  Auth.js v5 + route protection
+│   ├── e2e/                         register · optimistic · admin · a11y (Playwright)
+│   ├── docs/                        STATE_TABLE.md · DEPLOYMENT.md
+│   └── .github/workflows/ci.yml
+└── report/                          this report + all screenshots</pre>
+<h3>Notes and limitations</h3>
+<ul>
+<li>crs-api was written for this assignment because the Labs 1–8 code was not available. It follows the manual's conventions so it can be swapped for the original. <code>npm run start:memory</code> needs no MongoDB installation.</li>
+<li>The shadcn CLI generated the newer Base UI flavour of the components, which uses a <code>render</code> prop instead of Radix's <code>asChild</code>. The generated destructive badge failed WCAG contrast and was fixed (§4.3).</li>
+<li>With <code>loading.tsx</code> present, a <code>notFound()</code> on <code>/courses/[code]</code> shows the 404 UI but keeps HTTP 200, because streaming has already started (§3.1).</li>
+<li>Not done: Lab 12 bonus (silent token refresh). The Vercel deployment (Lab 13 Task 3) and the GitHub Actions run screenshots (Lab 13 Task 1, Lab 14 Task 4) need the student's own accounts; marked placeholders are left in this report.</li>
+<li>Every screenshot in this report was taken from the running production build (<code>next build &amp;&amp; next start</code>) with Playwright/Chromium. The terminal figures are the real outputs of the commands shown.</li>
+</ul></section></body></html>
